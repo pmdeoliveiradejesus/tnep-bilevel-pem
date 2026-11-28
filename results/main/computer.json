@@ -1,0 +1,14 @@
+{
+ "date": "2026-11-25T17:15:57",
+ "computer": "LIEEEML00705",
+ "system": "Windows-11-10.0.26100-SP0",
+ "python": "3.14.6",
+ "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+ "logical_cores": 8,
+ "cpu": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz",
+ "ram_GB": "31,9",
+ "gurobi": "13.0.2",
+ "pyomo": "6.11.0",
+ "numpy": "2.5.1",
+ "scipy": "1.18.0"
+}

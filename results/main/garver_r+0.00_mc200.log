@@ -1,0 +1,6 @@
+MC N=200 rep=1               single n=  600 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3875.311 obj= -3878.014 optimal t=   194.1s
+MC N=200 rep=2               single n=  600 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4908.429 obj= -4911.132 optimal t=   183.2s
+MC N=200 rep=3               single n=  600 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4912.282 obj= -4914.985 optimal t=   267.1s
+MC N=200 rep=4               single n=  600 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4526.433 obj= -4529.137 optimal t=   272.7s
+MC N=200 rep=5               single n=  600 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4760.643 obj= -4763.346 optimal t=   178.5s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -4433.012 obj= -4435.715 t=43s

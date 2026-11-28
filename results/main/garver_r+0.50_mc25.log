@@ -1,0 +1,12 @@
+MC N=25 rep=1                single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3096.000 obj= -3098.703 optimal t=     6.6s
+MC N=25 rep=2                single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -7678.487 obj= -7681.190 optimal t=     7.4s
+MC N=25 rep=3                single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2100.272 obj= -2102.975 optimal t=     6.4s
+MC N=25 rep=4                single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -6900.416 obj= -6903.119 optimal t=     7.6s
+MC N=25 rep=5                single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -6370.558 obj= -6373.261 optimal t=     8.2s
+MC N=25 rep=6                single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -5368.257 obj= -5370.961 optimal t=     7.8s
+MC N=25 rep=7                single n=   75 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW= -7275.675 obj= -7278.571 optimal t=    12.8s
+MC N=25 rep=8                single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4362.535 obj= -4365.239 optimal t=     5.6s
+MC N=25 rep=9                single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -9110.343 obj= -9113.046 optimal t=     6.8s
+MC N=25 rep=10               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -9042.647 obj= -9045.350 optimal t=     5.7s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -5190.531 obj= -5193.235 t=43s
+[exact eval] 2-3 (2), 3-5, 4-6 (3)                    SW= -6433.909 obj= -6436.805 t=45s

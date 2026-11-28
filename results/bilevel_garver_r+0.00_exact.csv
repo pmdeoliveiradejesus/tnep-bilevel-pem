@@ -1,0 +1,2 @@
+label,method,markets,plan,inv,sw_in,obj_in,status,t,sw_exact,obj_exact,regret
+Exact,exact,2523,"2-6 (2), 3-5, 4-6 (2)",27.0312,-4433.016238900248,-4435.719358900248,optimal,8879.52271938324,-4433.011787342816,-4435.714907342816,0.0

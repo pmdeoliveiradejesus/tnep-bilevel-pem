@@ -1,0 +1,12 @@
+MC N=10 rep=1                single n=   30 plan=2-8 (2), 6-10, 10-12, 11-13              inv=  22.448 SW=-12916.697 obj=-12918.942 optimal t=    54.2s
+MC N=10 rep=2                single n=   30 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW= -6208.758 obj= -6211.057 optimal t=    42.0s
+MC N=10 rep=3                single n=   30 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW= -9023.469 obj= -9025.768 optimal t=    34.5s
+MC N=10 rep=4                single n=   30 plan=2-8 (2), 6-10, 10-12, 11-13              inv=  22.448 SW=-15177.461 obj=-15179.705 optimal t=    42.7s
+MC N=10 rep=5                single n=   30 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=-14142.021 obj=-14144.319 optimal t=    46.3s
+MC N=10 rep=6                single n=   30 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=-11237.774 obj=-11240.072 optimal t=    58.4s
+MC N=10 rep=7                single n=   30 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=-10589.583 obj=-10591.881 optimal t=    53.0s
+MC N=10 rep=8                single n=   30 plan=2-8 (2), 6-10, 10-12, 11-13              inv=  22.448 SW=-15063.138 obj=-15065.383 optimal t=    43.1s
+MC N=10 rep=9                single n=   30 plan=2-8 (2), 6-10, 10-12, 11-13              inv=  22.448 SW=-14890.709 obj=-14892.953 optimal t=    58.7s
+MC N=10 rep=10               single n=   30 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=-10205.752 obj=-10208.051 optimal t=    69.1s
+[exact eval] 2-8 (2), 6-10, 10-12, 11-13              SW=-12364.375 obj=-12366.620 t=60s
+[exact eval] 6-10, 10-11, 11-13, 14-23                SW=-12085.564 obj=-12087.863 t=63s

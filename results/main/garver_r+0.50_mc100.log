@@ -1,0 +1,11 @@
+MC N=100 rep=1               single n=  300 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -5888.809 obj= -5891.512 optimal t=    64.7s
+MC N=100 rep=2               single n=  300 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -5174.125 obj= -5176.828 optimal t=    71.5s
+MC N=100 rep=3               single n=  300 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -5352.779 obj= -5355.482 optimal t=    61.8s
+MC N=100 rep=4               single n=  300 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3740.851 obj= -3743.555 optimal t=    74.3s
+MC N=100 rep=5               single n=  300 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3303.916 obj= -3306.619 optimal t=    81.9s
+MC N=100 rep=6               single n=  300 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3731.808 obj= -3734.511 optimal t=    67.5s
+MC N=100 rep=7               single n=  300 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -5314.163 obj= -5316.866 optimal t=    72.0s
+MC N=100 rep=8               single n=  300 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -5421.598 obj= -5424.301 optimal t=    79.0s
+MC N=100 rep=9               single n=  300 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -5414.393 obj= -5417.096 optimal t=    82.4s
+MC N=100 rep=10              single n=  300 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4342.636 obj= -4345.339 optimal t=    52.8s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -5190.531 obj= -5193.235 t=43s

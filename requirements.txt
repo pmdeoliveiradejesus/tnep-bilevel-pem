@@ -1,0 +1,9 @@
+# Versions used for the results reported in the paper (Python 3.14)
+pyomo==6.11
+gurobipy==13.0.2      # academic licence needed for the RTS-24; the pip licence is size-limited
+highspy               # free alternative solver (--solver highs)
+pandas
+numpy
+scipy
+openpyxl
+matplotlib

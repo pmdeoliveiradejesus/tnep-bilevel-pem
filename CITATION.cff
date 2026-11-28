@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper and this archive."
+title: "Code and data for: Point estimate methods in market-based bilevel transmission expansion planning"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: "De Oliveira-De Jesus"
+    given-names: "Paulo M."
+    affiliation: "Universidad de los Andes"
+  - family-names: "Castro Roa"
+    given-names: "Tomás"
+    affiliation: "Universidad de los Andes"
+  - family-names: "Velásquez Barón"
+    given-names: "William D."
+    affiliation: "Universidad de los Andes"
+  - family-names: "Díaz Vargas"
+    given-names: "Carlos F."
+    affiliation: "Universidad de los Andes"
+  - family-names: "Ríos Mesías"
+    given-names: "Mario A."
+    affiliation: "Universidad de los Andes"
+    orcid: "https://orcid.org/0000-0001-5214-8080"
+keywords:
+  - transmission expansion planning
+  - bilevel optimization
+  - point estimate method
