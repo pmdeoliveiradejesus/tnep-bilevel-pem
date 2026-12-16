@@ -1,0 +1,22 @@
+MC N=25 rep=11               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3671.904 obj= -3674.607 optimal t=     7.1s
+MC N=25 rep=12               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4387.024 obj= -4389.727 optimal t=     8.5s
+MC N=25 rep=13               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -5919.582 obj= -5922.285 optimal t=     9.6s
+MC N=25 rep=14               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3720.947 obj= -3723.650 optimal t=    10.4s
+MC N=25 rep=15               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -1874.675 obj= -1877.378 optimal t=     6.1s
+MC N=25 rep=16               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3115.475 obj= -3118.178 optimal t=     6.5s
+MC N=25 rep=17               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -6778.752 obj= -6781.455 optimal t=     6.6s
+MC N=25 rep=18               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3035.091 obj= -3037.794 optimal t=     8.0s
+MC N=25 rep=19               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4680.057 obj= -4682.760 optimal t=    10.4s
+MC N=25 rep=20               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3531.545 obj= -3534.248 optimal t=     8.6s
+MC N=25 rep=21               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3462.489 obj= -3465.192 optimal t=     9.9s
+MC N=25 rep=22               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4003.145 obj= -4005.848 optimal t=     9.3s
+MC N=25 rep=23               single n=   75 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW= -6326.126 obj= -6329.022 optimal t=    13.0s
+MC N=25 rep=24               single n=   75 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW= -2711.857 obj= -2714.753 optimal t=    11.1s
+MC N=25 rep=25               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -7610.750 obj= -7613.453 optimal t=    11.0s
+MC N=25 rep=26               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4166.036 obj= -4168.739 optimal t=     8.8s
+MC N=25 rep=27               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2643.079 obj= -2645.782 optimal t=     8.6s
+MC N=25 rep=28               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3794.678 obj= -3797.381 optimal t=     9.0s
+MC N=25 rep=29               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2313.995 obj= -2316.698 optimal t=     6.7s
+MC N=25 rep=30               single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2828.908 obj= -2831.611 optimal t=     8.6s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -4433.012 obj= -4435.715 ENS=    423981 MWh t=6s
+[exact eval] 2-3 (2), 3-5, 4-6 (3)                    SW= -5784.951 obj= -5787.848 ENS=    543431 MWh t=6s

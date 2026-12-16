@@ -1,0 +1,10 @@
+Base xi=1                    single n=    3 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=   742.589 obj=   740.291 optimal t=     1.4s
+Base xi=1                    mpec   n=    3 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=   742.589 obj=   740.291 optimal t=     4.2s
+PEM 2m: A1=True A2=False min weight=0.1781
+PEM 2m clip S1               single n=   12 plan=1-8, 6-10, 7-8, 10-12, 13-14, 16-17      inv=  22.904 SW=-12048.740 obj=-12051.031 optimal t=    13.5s
+PEM 2m+1: A1=True A2=False min weight=0.1191
+PEM 2m+1 clip S1             single n=   15 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=-13266.569 obj=-13268.868 optimal t=    28.1s
+GH 3x3                       single n=   27 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW= -6121.705 obj= -6124.004 optimal t=    35.5s
+GH 5x5                       single n=   75 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW= -8743.219 obj= -8745.518 optimal t=   193.6s
+[exact eval] 6-10, 10-11, 11-13, 14-23                SW=-12119.240 obj=-12121.539 ENS=   1369788 MWh t=5s
+[exact eval] 1-8, 6-10, 7-8, 10-12, 13-14, 16-17      SW=-12514.164 obj=-12516.455 ENS=   1425232 MWh t=5s

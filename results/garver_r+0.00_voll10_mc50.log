@@ -1,0 +1,6 @@
+MC N=50 rep=1                single n=  150 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW=  -236.673 obj=  -239.376 optimal t=    15.4s
+MC N=50 rep=2                single n=  150 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW=  -165.954 obj=  -168.657 optimal t=    21.1s
+MC N=50 rep=3                single n=  150 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW=   -51.987 obj=   -54.690 optimal t=    20.5s
+MC N=50 rep=4                single n=  150 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW=  -278.846 obj=  -281.549 optimal t=    19.7s
+MC N=50 rep=5                single n=  150 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW=   -99.241 obj=  -101.944 optimal t=    21.4s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW=  -158.375 obj=  -161.078 ENS=    423981 MWh t=6s

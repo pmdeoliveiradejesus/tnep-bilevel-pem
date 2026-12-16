@@ -19,7 +19,7 @@ from bilevel_data import Scenario, load_system      # noqa: E402
 from uncertainty import DATA                         # noqa: E402
 
 
-def build_system(c, points, zero_price=False, Gamma=None):
+def build_system(c, points, zero_price=False, Gamma=None, shed_mult=None):
     """c: dict from uncertainty.case(); points: list of (xi = [xi1, xi2], weight)."""
     base = load_system(DATA / c["file"])
     if c.get("exact_blocks"):
@@ -29,6 +29,8 @@ def build_system(c, points, zero_price=False, Gamma=None):
         s.gen = {k: (v[0], 0.0) if k[0] in c["buses"] else v for k, v in s.gen.items()}
     if Gamma is not None:
         s.Gamma = Gamma
+    if shed_mult is not None:                 # load-shedding price = shed_mult x bid of the first block
+        s.shed_mult = shed_mult
     s.scen = {}
     n = 0
     for d, e0 in base.scen.items():

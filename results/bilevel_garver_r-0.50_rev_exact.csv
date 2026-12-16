@@ -1,0 +1,2 @@
+label,method,markets,plan,inv,sw_in,obj_in,status,t,gap,sw_exact,obj_exact,ens_MWh,regret
+Exact,exact,2523,"2-6 (2), 3-5, 4-6 (2)",27.0312,-3760.0099040115624,-3762.713024011562,optimal,8818.23388671875,0.0,-3760.0060769996603,-3762.7091969996604,360620.0333645605,0.0

@@ -5,7 +5,8 @@ computer and with the same solver, so that the CPU times of PEM and Monte Carlo 
 Usage (from the pem/ folder):
     python run_all.py                      # main cases, except the exact optimum of Garver
     python run_all.py --with-exact         # adds the exact optimum of Garver, r = 0 (~2.5 h)
-    python run_all.py --sensitivity        # sensitivity analysis: r = +-0.75 and zero-price wind (r = -0.5)
+    python run_all.py --sensitivity        # sensitivity analysis: r = +-0.75, r = 1 (Garver) and zero-price wind (r = -0.5)
+    python run_all.py --revision           # revision v2.0: exact moments, Gauss-Hermite, more MC runs, local search
     python run_all.py --list               # shows the steps and their status, without running anything
     python run_all.py --only garver        # only Garver (or: --only rts24)
 
@@ -54,7 +55,8 @@ def main_steps(tag, with_exact):
 
 
 def sensitivity_steps(tag):
-    """Sensitivity: correlation r = +-0.75 (test of the admissibility theory) and zero-price wind (r = -0.5)."""
+    """Sensitivity: correlation r = +-0.75 (test of the admissibility theory), fully correlated plants (r = 1, Garver)
+    and zero-price wind (r = -0.5)."""
     P = []
     def add(case, r, name, extra):
         P.append({"id": f"{case}_r{r:+.2f}_{name}", "case": case, "r": r,
@@ -66,10 +68,89 @@ def sensitivity_steps(tag):
             add(case, r, "pem", ["--N"] + (LIM if case == "rts24" else []))
             for N in (5, 10, 25, 50):
                 add(case, r, f"mc{N}", ["--N", str(N), "--rep", "10", "--no-pem"])
+        if case == "garver":             # fully correlated plants, as in the source of the wind data
+            add(case, 1.0, "pem", ["--N"])
+            for N in (5, 10, 25, 50):
+                add(case, 1.0, f"mc{N}", ["--N", str(N), "--rep", "10", "--no-pem"])
+            add(case, 1.0, "exact", ["--N", "--no-pem", "--exact"])
         # zero price: one admissible case per system
         add(case, -0.5, "zp_pem", ["--N", "--zero-price"] + (LIM if case == "rts24" else []))
         for N in (5, 10, 25, 50):
             add(case, -0.5, f"zp_mc{N}", ["--N", str(N), "--rep", "10", "--no-pem", "--zero-price"])
+    return P
+
+
+def revision_steps(tag):
+    """Revision (v2.0): exact moments of the decorrelated variables, Gauss-Hermite 3x3 and 5x5, extra Monte Carlo
+    replications, local search around the best plans, and exact optima of Garver for r = +-0.5."""
+    P = []
+    def add(case, r, name, extra, script="bilevel_row.py"):
+        args = ["--case", case, "--r", str(r)] + (["--solver", SOLVER] if script == "bilevel_row.py" else []) + \
+               ["--suffix", f"_{tag}_{name}"] + extra
+        P.append({"id": f"{case}_r{r:+.2f}_{name}", "case": case, "r": r, "script": script, "args": args})
+    LIM = ["--time-limit", "10800"]      # 3 h per MILP (MPEC with negative weights)
+    # ---------------- Garver: PEM (exact moments) + Gauss-Hermite, all correlations ----------------
+    for r in (-0.75, -0.5, 0.0, 0.5, 0.75, 1.0):
+        add("garver", r, "pem", ["--N"])
+    add("garver", -0.5, "zp_pem", ["--N", "--zero-price"])
+    for N in (5, 10, 25):                # 20 more replications (30 in total) for the small samples
+        for r in (-0.5, 0.0, 0.5):
+            add("garver", r, f"mc{N}x", ["--N", str(N), "--rep", "20", "--rep-start", "10", "--no-pem"])
+    # ---------------- RTS-24 ----------------
+    for r in (-0.75, -0.5, 0.0, 0.5, 0.75):
+        add("rts24", r, "pem", ["--N"] + LIM)
+    add("rts24", -0.5, "zp_pem", ["--N", "--zero-price"] + LIM)
+    for N, rep in ((5, 20), (10, 20), (25, 10)):
+        for r in (-0.5, 0.0, 0.5):
+            add("rts24", r, f"mc{N}x", ["--N", str(N), "--rep", str(rep), "--rep-start", "10", "--no-pem"])
+    # ---------------- Local search (after all the plans are available) ----------------
+    for case, rs in (("garver", (-0.75, -0.5, 0.0, 0.5, 0.75, 1.0)), ("rts24", (-0.75, -0.5, 0.0, 0.5, 0.75))):
+        for r in rs:
+            add(case, r, "ls", [], script="local_search.py")
+        add(case, -0.5, "zp_ls", ["--zero-price"], script="local_search.py")
+    # ---------------- Exact optima of Garver (about 2.5 h each) ----------------
+    for r in (-0.5, 0.5):
+        add("garver", r, "exact", ["--N", "--no-pem", "--exact"])
+    return P
+
+
+def revision2_steps(tag):
+    """Second revision (v2.1): Hong's sets in the normal space (Nataf-type) and scenario reduction of the joint
+    distribution in all 13 cases; a lower load-shedding price (10x instead of 100x the bid of the first block)
+    with all the generators, Monte Carlo and local search; more Monte Carlo runs with 150 market clearings;
+    and an attempt at the exact optimum of the RTS-24 with r = -0.5 (12 h limit)."""
+    P = []
+    def add(case, r, name, extra, script="bilevel_row.py"):
+        args = ["--case", case, "--r", str(r)] + (["--solver", SOLVER] if script == "bilevel_row.py" else []) + \
+               (["--suffix", f"_{tag}_{name}"] if script == "bilevel_row.py" else []) + extra
+        P.append({"id": f"{case}_r{r:+.2f}_{name}", "case": case, "r": r, "script": script, "args": args})
+    LIM = ["--time-limit", "10800"]
+    NEW = ["--N", "--no-hong", "--gh", "--nataf", "--reduce", "5", "9", "25"]
+    for case, rs in (("garver", (-0.75, -0.5, 0.0, 0.5, 0.75, 1.0)), ("rts24", (-0.75, -0.5, 0.0, 0.5, 0.75))):
+        for r in rs:
+            add(case, r, "new", NEW + LIM)
+        add(case, -0.5, "zp_new", NEW + LIM + ["--zero-price"])
+    V = ["--shed-mult", "10"]
+    for case in ("garver", "rts24"):                  # lower VOLL: every generator + 10 MC runs with N = 5 and 50
+        for r in (-0.5, 0.0, 0.5):
+            add(case, r, "voll10_pem", ["--N", "--gh", "3", "--nataf", "--reduce", "9"] + V + ["--time-limit", "3600"])
+            add(case, r, "voll10_mc", ["--N", "5", "--rep", "10", "--no-pem"] + V)
+            if case == "garver":
+                add(case, r, "voll10_mc50", ["--N", "50", "--rep", "5", "--no-pem"] + V)
+    for case, rs in (("garver", (-0.75, -0.5, 0.0, 0.5, 0.75, 1.0)), ("rts24", (-0.75, -0.5, 0.0, 0.5, 0.75))):
+        for r in rs:                                    # local search again, with the plans of the new generators
+            add(case, r, "ls", ["--suffix", f"_{tag}_ls"], script="local_search.py")
+        add(case, -0.5, "zp_ls", ["--zero-price", "--suffix", f"_{tag}_ls"], script="local_search.py")
+    for case in ("garver", "rts24"):
+        for r in (-0.5, 0.0, 0.5):
+            add(case, r, "voll10_ls", V + ["--vtag", "_voll10", "--suffix", f"_{tag}_ls"], script="local_search.py")
+    for case, rs in (("garver", (-0.75, -0.5, 0.0, 0.5, 0.75, 1.0)), ("rts24", (-0.75, -0.5, 0.0, 0.5, 0.75))):
+        for r in rs:                                    # ablation: deterministic plan + local search only
+            add(case, r, "lsdet", ["--from-det", "--suffix", f"_{tag}_lsdet"], script="local_search.py")
+        add(case, -0.5, "zp_lsdet", ["--zero-price", "--from-det", "--suffix", f"_{tag}_lsdet"], script="local_search.py")
+    for r in (0.0, 0.5):                                # 10 more runs with 150 market clearings (20 in total)
+        add("rts24", r, "mc50x", ["--N", "50", "--rep", "10", "--rep-start", "10", "--no-pem"])
+    add("rts24", -0.5, "exact", ["--N", "--no-pem", "--exact", "--time-limit", "43200"])
     return P
 
 
@@ -111,12 +192,16 @@ def hms(s):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sensitivity", action="store_true", help="run the sensitivity analysis instead of the main cases")
+    ap.add_argument("--revision2", action="store_true", help="second revision (v2.1): normal-space Hong, scenario "
+                    "reduction, lower VOLL, more MC runs, exact RTS-24 attempt")
+    ap.add_argument("--revision", action="store_true", help="run the revision (v2.0): exact moments, Gauss-Hermite, "
+                    "extra Monte Carlo replications, local search, exact optima of Garver")
     ap.add_argument("--with-exact", action="store_true", help="add the exact optimum of Garver, r = 0")
     ap.add_argument("--list", action="store_true", help="list the steps and their status")
     ap.add_argument("--only", choices=["garver", "rts24"])
     a = ap.parse_args()
 
-    tag = os.environ.get("PEM_TAG", "sens" if a.sensitivity else "main")   # appended to all file names
+    tag = os.environ.get("PEM_TAG", "rev2" if a.revision2 else "rev" if a.revision else "sens" if a.sensitivity else "main")   # appended to all file names
     folder = RES / tag
     status_file, log_file = folder / "status.json", folder / "run.log"
 
@@ -127,6 +212,7 @@ def main():
             f.write(line + "\n")
 
     missing = [f for f in (HERE / "bilevel_row.py", HERE / "cases.py", HERE / "uncertainty.py",
+                           HERE / "fast_eval.py", HERE / "local_search.py",
                            HERE.parent / "code" / "bilevel_data.py") if not f.exists()]
     if missing:
         print("ERROR: missing files; unzip the complete package (code/, data/, pem/):")
@@ -134,7 +220,8 @@ def main():
         sys.exit(1)
     folder.mkdir(parents=True, exist_ok=True)
     status = json.loads(status_file.read_text(encoding="utf-8")) if status_file.exists() else {}
-    steps = sensitivity_steps(tag) if a.sensitivity else main_steps(tag, a.with_exact)
+    steps = (revision2_steps(tag) if a.revision2 else revision_steps(tag) if a.revision else sensitivity_steps(tag) if a.sensitivity
+             else main_steps(tag, a.with_exact))
     P = [p for p in steps if a.only in (None, p["case"])]
 
     if a.list:
@@ -150,7 +237,7 @@ def main():
         if status.get(p["id"], {}).get("status") == "ok":
             log(f"({i}/{len(P)}) {p['id']}: already completed, skipped")
             continue
-        cmd = [sys.executable, "-u", str(HERE / "bilevel_row.py")] + p["args"]
+        cmd = [sys.executable, "-u", str(HERE / p.get("script", "bilevel_row.py"))] + p["args"]
         log(f"({i}/{len(P)}) {p['id']}: {' '.join(cmd[2:])}")
         ti = time.time()
         with open(folder / f"{p['id']}.log", "w", encoding="utf-8") as f:

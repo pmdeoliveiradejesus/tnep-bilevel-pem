@@ -3,7 +3,7 @@ export_data.py - Writes the uncertainty data of the paper to ../data/uncertainty
 =================================================================================
   case_summary.csv              Table 3 of the paper (buses, moments, support)
   garver_heydari_empirical.csv  empirical distribution of the capacity factor (Heydari & Barforoushi 2024)
-  pem_points_<case>.csv         Hong's points and weights (2m and 2m+1) for r in {-0.75,-0.5,0,0.5,0.75}
+  pem_points_<case>.csv         Hong's points and weights (2m and 2m+1) for r in {-0.75,-0.5,0,0.5,0.75,1}
 """
 import numpy as np
 import pandas as pd
@@ -13,7 +13,7 @@ import cases  # noqa: F401  (adds ../code to the path)
 
 OUT = DATA / "uncertainty"
 OUT.mkdir(parents=True, exist_ok=True)
-R = (-0.75, -0.5, 0.0, 0.5, 0.75)
+R = (-0.75, -0.5, 0.0, 0.5, 0.75, 1.0)
 
 rows = []
 for name in CASES:

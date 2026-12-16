@@ -1,0 +1,44 @@
+[2026-12-07 09:43:26] Start: 36 steps; computer described in C:\tnep-bilevel-pem\results\sens\computer.json
+[2026-12-07 09:43:26] (1/36) garver_r-0.75_pem: already completed, skipped
+[2026-12-07 09:43:26] (2/36) garver_r-0.75_mc5: already completed, skipped
+[2026-12-07 09:43:26] (3/36) garver_r-0.75_mc10: already completed, skipped
+[2026-12-07 09:43:26] (4/36) garver_r-0.75_mc25: already completed, skipped
+[2026-12-07 09:43:26] (5/36) garver_r-0.75_mc50: already completed, skipped
+[2026-12-07 09:43:26] (6/36) garver_r+0.75_pem: already completed, skipped
+[2026-12-07 09:43:26] (7/36) garver_r+0.75_mc5: already completed, skipped
+[2026-12-07 09:43:26] (8/36) garver_r+0.75_mc10: already completed, skipped
+[2026-12-07 09:43:26] (9/36) garver_r+0.75_mc25: already completed, skipped
+[2026-12-07 09:43:26] (10/36) garver_r+0.75_mc50: already completed, skipped
+[2026-12-07 09:43:26] (11/36) garver_r+1.00_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 1.0 --solver gurobi --suffix _sens_pem --N
+[2026-12-07 09:43:33] (11/36) garver_r+1.00_pem: ok in 0h00m07s (total 0h00m07s)
+[2026-12-07 09:43:33] (12/36) garver_r+1.00_mc5: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 1.0 --solver gurobi --suffix _sens_mc5 --N 5 --rep 10 --no-pem
+[2026-12-07 09:43:48] (12/36) garver_r+1.00_mc5: ok in 0h00m15s (total 0h00m22s)
+[2026-12-07 09:43:48] (13/36) garver_r+1.00_mc10: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 1.0 --solver gurobi --suffix _sens_mc10 --N 10 --rep 10 --no-pem
+[2026-12-07 09:44:11] (13/36) garver_r+1.00_mc10: ok in 0h00m22s (total 0h00m45s)
+[2026-12-07 09:44:11] (14/36) garver_r+1.00_mc25: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 1.0 --solver gurobi --suffix _sens_mc25 --N 25 --rep 10 --no-pem
+[2026-12-07 09:45:05] (14/36) garver_r+1.00_mc25: ok in 0h00m54s (total 0h01m39s)
+[2026-12-07 09:45:05] (15/36) garver_r+1.00_mc50: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 1.0 --solver gurobi --suffix _sens_mc50 --N 50 --rep 10 --no-pem
+[2026-12-07 09:46:36] (15/36) garver_r+1.00_mc50: ok in 0h01m30s (total 0h03m10s)
+[2026-12-07 09:46:36] (16/36) garver_r+1.00_exact: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 1.0 --solver gurobi --suffix _sens_exact --N --no-pem --exact
+[2026-12-07 09:46:48] (16/36) garver_r+1.00_exact: ok in 0h00m12s (total 0h03m22s)
+[2026-12-07 09:46:48] (17/36) garver_r-0.50_zp_pem: already completed, skipped
+[2026-12-07 09:46:48] (18/36) garver_r-0.50_zp_mc5: already completed, skipped
+[2026-12-07 09:46:48] (19/36) garver_r-0.50_zp_mc10: already completed, skipped
+[2026-12-07 09:46:48] (20/36) garver_r-0.50_zp_mc25: already completed, skipped
+[2026-12-07 09:46:48] (21/36) garver_r-0.50_zp_mc50: already completed, skipped
+[2026-12-07 09:46:48] (22/36) rts24_r-0.75_pem: already completed, skipped
+[2026-12-07 09:46:48] (23/36) rts24_r-0.75_mc5: already completed, skipped
+[2026-12-07 09:46:48] (24/36) rts24_r-0.75_mc10: already completed, skipped
+[2026-12-07 09:46:48] (25/36) rts24_r-0.75_mc25: already completed, skipped
+[2026-12-07 09:46:48] (26/36) rts24_r-0.75_mc50: already completed, skipped
+[2026-12-07 09:46:48] (27/36) rts24_r+0.75_pem: already completed, skipped
+[2026-12-07 09:46:48] (28/36) rts24_r+0.75_mc5: already completed, skipped
+[2026-12-07 09:46:48] (29/36) rts24_r+0.75_mc10: already completed, skipped
+[2026-12-07 09:46:48] (30/36) rts24_r+0.75_mc25: already completed, skipped
+[2026-12-07 09:46:48] (31/36) rts24_r+0.75_mc50: already completed, skipped
+[2026-12-07 09:46:48] (32/36) rts24_r-0.50_zp_pem: already completed, skipped
+[2026-12-07 09:46:48] (33/36) rts24_r-0.50_zp_mc5: already completed, skipped
+[2026-12-07 09:46:48] (34/36) rts24_r-0.50_zp_mc10: already completed, skipped
+[2026-12-07 09:46:48] (35/36) rts24_r-0.50_zp_mc25: already completed, skipped
+[2026-12-07 09:46:48] (36/36) rts24_r-0.50_zp_mc50: already completed, skipped
+[2026-12-07 09:46:48] Finished. All steps OK.

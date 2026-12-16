@@ -1,0 +1,2 @@
+Exact                        single n=   87 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -6175.701 obj= -6178.405 optimal t=     9.5s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -6175.695 obj= -6178.398 t=1s

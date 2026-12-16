@@ -12,8 +12,11 @@ Known variability data (Table 3 of the paper):
              30 pairs (block of the duration curve, wind level) weighted by duration.
   * RTS-24 : buses 7 and 16; moments of Cepeda & Rios (2021): mu=60.36 MW, sigma=60.94 MW,
              lambda3=0.849, lambda4=2.427 for a 200 MW wind power plant.
-Correlation between the two plants: linear decorrelation (Cholesky) with approximate moments (C1),
-as in Morales et al. (2010) and Cepeda & Rios (2021).
+Correlation between the two plants: linear decorrelation (Cholesky). v1.x used the approximate moments
+of Morales et al. (2010) and Cepeda & Rios (2021) (C1); since v2.0 the moments of the decorrelated
+variables are computed exactly from the reference joint distribution (moments="exact"), because the
+approximation gives non-realizable moments for |r| = 0.75. Gauss-Hermite quadrature in the copula space
+is added as an admissible-by-construction benchmark.
 """
 from __future__ import annotations
 
@@ -98,16 +101,40 @@ def _cholesky(cv, r):
     return L, np.linalg.inv(L)
 
 
-def hong(c, r=0.0, scheme="2m+1"):
-    """List of (xi = [xi1, xi2], weight). The central point (1, 1) comes first in the 2m+1 scheme."""
+def decorrelated_moments(c, r, moments="exact"):
+    """Mean, standard deviation, skewness and kurtosis of x = L^-1 xi.
+    moments="c1":    approximation of Morales et al. (2010) / Cepeda & Rios (2021), exact only for independent
+                     components; for |r| = 0.75 it gives moments that violate Pearson's inequality.
+    moments="exact": computed from the reference joint distribution (exact_joint, normal copula)."""
     cv, l3, l4 = c["cv"], c["l3"], c["l4"]
-    m = 2
     L, Li = _cholesky(cv, r)
-    mux = Li @ np.ones(m)
+    mux = Li @ np.ones(2)
+    if moments == "c1" or not r:
+        sd = np.ones(2)
+        a = np.array([sum(Li[l, k] ** 3 * l3 * cv ** 3 for k in range(2)) for l in range(2)])
+        b = np.array([sum(Li[l, k] ** 4 * l4 * cv ** 4 for k in range(2)) for l in range(2)])
+        return L, mux, sd, a, b
+    J = exact_joint(c, r)
+    X = np.array([p for p, _ in J]); P = np.array([q for _, q in J])
+    Z = (Li @ X.T).T
+    mu = P @ Z
+    D = Z - mu
+    sd = np.sqrt(P @ D ** 2)
+    a = (P @ D ** 3) / sd ** 3
+    b = (P @ D ** 4) / sd ** 4
+    return L, mu, sd, a, b
+
+
+def hong(c, r=0.0, scheme="2m+1", moments="exact"):
+    """List of (xi = [xi1, xi2], weight). The central point comes first in the 2m+1 scheme.
+    moments: "exact" (default since v2.0, revision) or "c1" (approximation used in v1.x)."""
+    if abs(r - 1.0) < 1e-12:
+        return _hong_identical(c, scheme)
+    m = 2
+    L, mux, sdx, A, B = decorrelated_moments(c, r, moments)
     pts, w0 = [], 0.0
     for l in range(m):
-        a = sum(Li[l, k] ** 3 * l3 * cv ** 3 for k in range(m))     # approximate skewness (C1)
-        b = sum(Li[l, k] ** 4 * l4 * cv ** 4 for k in range(m))     # approximate kurtosis (C1)
+        a, b = A[l], B[l]
         if scheme == "2m":
             root = np.sqrt(m + (a / 2) ** 2)
             xi = (a / 2 + root, a / 2 - root)
@@ -119,10 +146,30 @@ def hong(c, r=0.0, scheme="2m+1"):
             w0 += 1 / m - 1 / (b - a * a)
         for k in range(2):
             x = mux.copy()
-            x[l] += xi[k]
+            x[l] += xi[k] * sdx[l]
             pts.append((L @ x, float(ws[k])))
     if scheme == "2m+1":
         pts.insert(0, (L @ mux, float(w0)))
+    return pts
+
+
+def _hong_identical(c, scheme):
+    """r = 1: both plants see the same availability factor (xi1 = xi2), so there is a single random
+    variable (m = 1). Hong's univariate scheme: 2 points (2m) or 3 points (2m+1); weights are non-negative."""
+    cv, l3, l4 = c["cv"], c["l3"], c["l4"]
+    if scheme == "2m":
+        root = np.sqrt(1 + (l3 / 2) ** 2)
+        xi = (l3 / 2 + root, l3 / 2 - root)
+        ws = (-xi[1] / (xi[0] - xi[1]), xi[0] / (xi[0] - xi[1]))
+        pts = []
+    else:
+        root = np.sqrt(l4 - 0.75 * l3 * l3)
+        xi = (l3 / 2 + root, l3 / 2 - root)
+        ws = (1 / (xi[0] * (xi[0] - xi[1])), -1 / (xi[1] * (xi[0] - xi[1])))
+        pts = [(np.ones(2), float(1 - 1 / (l4 - l3 * l3)))]
+    for k in range(2):
+        v = 1.0 + xi[k] * cv
+        pts.append((np.array([v, v]), float(ws[k])))
     return pts
 
 
@@ -145,6 +192,11 @@ def samples(c, n, r=0.0, seed=0):
     vals, prob = c["empirical"]
     order = np.argsort(vals)
     v, F = vals[order], np.cumsum(prob[order])
+    if abs(r - 1.0) < 1e-12:        # identical plants: one draw used for both
+        rng = np.random.default_rng(seed)
+        u = rng.random(n)
+        x = v[np.minimum(np.searchsorted(F, u), len(v) - 1)]
+        return np.c_[x, x]
     rho = _fit_rho(c, r) if r else 0.0
     rng = np.random.default_rng(seed)
     z = rng.multivariate_normal([0, 0], [[1, rho], [rho, 1]], size=n)
@@ -191,6 +243,8 @@ def exact_joint(c, r=0.0):
     pu = np.bincount(inv, weights=p)
     if not r:
         P = np.outer(pu, pu)
+    elif abs(r - 1.0) < 1e-12:      # identical plants: only the diagonal
+        P = np.diag(pu)
     else:
         from scipy.stats import norm, multivariate_normal
         rho = _fit_rho(c, r)
@@ -207,14 +261,111 @@ def exact_joint(c, r=0.0):
     return out
 
 
+# ---------------------------------------------------------------------------
+# Gauss-Hermite quadrature in the normal space of the copula (admissible by construction)
+# ---------------------------------------------------------------------------
+def gauss_hermite(c, r=0.0, n=3):
+    """Tensor Gauss-Hermite rule with n x n nodes in the space of the correlated standard normals of the
+    copula, mapped to the availability factors through the inverse marginal CDF (the same map as samples()).
+    All weights are positive (A1) and all points lie in the support (A2); the tensor rule includes
+    off-axis points, so it represents joint states of both plants. r = 1: n nodes on the diagonal."""
+    from numpy.polynomial.hermite_e import hermegauss
+    from scipy.stats import norm
+    z, w = hermegauss(n)
+    w = w / w.sum()
+    vals, prob = c["empirical"]
+    order = np.argsort(vals)
+    v, F = vals[order], np.cumsum(prob[order])
+    q = lambda zz: v[np.minimum(np.searchsorted(F, norm.cdf(zz)), len(v) - 1)]
+    if abs(r - 1.0) < 1e-12:
+        return [(np.array([q(z[i]), q(z[i])]), float(w[i])) for i in range(n)]
+    rho = _fit_rho(c, r) if r else 0.0
+    pts = []
+    for i in range(n):
+        for j in range(n):
+            z1, z2 = z[i], rho * z[i] + np.sqrt(1 - rho * rho) * z[j]
+            pts.append((np.array([q(z1), q(z2)]), float(w[i] * w[j])))
+    return pts
+
+
+# ---------------------------------------------------------------------------
+# Hong's schemes in the independent standard-normal space of the copula (Nataf-type)
+# ---------------------------------------------------------------------------
+def _quantile_map(c):
+    from scipy.stats import norm
+    vals, prob = c["empirical"]
+    order = np.argsort(vals)
+    v, F = vals[order], np.cumsum(prob[order])
+    return lambda zz: v[np.minimum(np.searchsorted(F, norm.cdf(zz)), len(v) - 1)]
+
+
+def hong_normal(c, r=0.0, scheme="2m+1"):
+    """Hong's scheme applied to the independent standard normals u of the copula (z1 = u1,
+    z2 = rho u1 + sqrt(1 - rho^2) u2), mapped through the inverse marginal CDF. Normal inputs have
+    lambda3 = 0 and lambda4 = 3, so the 2m+1 central weight 1 - m/3 is non-negative for m <= 3 and all
+    points lie in the support: admissible by construction (A1, A2)."""
+    q = _quantile_map(c)
+    full = abs(r - 1.0) < 1e-12
+    m = 1 if full else 2
+    rho = 1.0 if full else (_fit_rho(c, r) if r else 0.0)
+    if scheme == "2m":
+        a, wk, w0 = np.sqrt(m), 1.0 / (2 * m), None
+    else:
+        a, wk, w0 = np.sqrt(3.0), 1.0 / 6.0, 1.0 - m / 3.0
+    U = []
+    if w0 is not None:
+        U.append((np.zeros(m), w0))
+    for l in range(m):
+        for sgn in (1, -1):
+            u = np.zeros(m); u[l] = sgn * a
+            U.append((u, wk))
+    pts = []
+    for u, w in U:
+        z1 = u[0]
+        z2 = z1 if full else rho * u[0] + np.sqrt(1 - rho * rho) * u[1]
+        pts.append((np.array([q(z1), q(z2)]), float(w)))
+    return pts
+
+
+# ---------------------------------------------------------------------------
+# Scenario reduction of the exact joint distribution (fast forward selection, Heitsch & Roemisch 2003)
+# ---------------------------------------------------------------------------
+def reduce_joint(c, r=0.0, k=9):
+    """Selects k of the points of the reference joint distribution by fast forward selection with the
+    Euclidean distance in xi space, and moves the probability of each removed point to its nearest
+    selected point (optimal redistribution). Weights positive, points in the support."""
+    J = exact_joint(c, r) if abs(r - 1.0) > 1e-12 else None
+    if J is None:
+        vals, prob = c["empirical"]
+        J = [(np.array([v, v]), float(p)) for v, p in zip(vals, prob)]
+    X = np.array([p for p, _ in J]); P = np.array([q for _, q in J])
+    D = np.sqrt(((X[:, None, :] - X[None, :, :]) ** 2).sum(-1))
+    sel, rest = [], list(range(len(P)))
+    dmin = np.full(len(P), np.inf)
+    for _ in range(min(k, len(P))):
+        best, bestv = None, np.inf
+        for u in rest:
+            v = (P * np.minimum(dmin, D[:, u])).sum()
+            if v < bestv:
+                best, bestv = u, v
+        sel.append(best); rest.remove(best)
+        dmin = np.minimum(dmin, D[:, best])
+    near = np.array(sel)[np.argmin(D[:, sel], axis=1)]
+    W = {u: 0.0 for u in sel}
+    for i, u in enumerate(near):
+        W[u] += P[i]
+    return [(X[u], float(W[u])) for u in sel]
+
+
 if __name__ == "__main__":
     for name in CASES:
         c = case(name)
         print(f"== {c['name']} ({c['source']}): buses {c['buses']}, CV={c['cv']:.3f}, "
               f"l3={c['l3']:.3f}, l4={c['l4']:.3f}, l4-l3^2={c['l4'] - c['l3'] ** 2:.3f}, ximax={c['ximax']:.3f}")
-        for scheme in ("2m", "2m+1"):
-            for r in (-0.75, -0.5, 0.0, 0.5, 0.75):
-                pts = hong(c, r, scheme)
-                a = admissibility(c, pts)
-                print(f"   {scheme:4s} r={r:+.2f}  A1={a['A1']!s:5s} A2={a['A2']!s:5s} "
-                      f"min weight={a['min_weight']:+.3f}  sum w={a['weight_sum']:.3f}")
+        for mom in ("c1", "exact"):
+            for scheme in ("2m", "2m+1"):
+                for r in (-0.75, -0.5, 0.0, 0.5, 0.75, 1.0):
+                    pts = hong(c, r, scheme, mom)
+                    a = admissibility(c, pts)
+                    print(f"   {mom:5s} {scheme:4s} r={r:+.2f}  A1={a['A1']!s:5s} A2={a['A2']!s:5s} "
+                          f"min weight={a['min_weight']:+.3f}  sum w={a['weight_sum']:.3f}")

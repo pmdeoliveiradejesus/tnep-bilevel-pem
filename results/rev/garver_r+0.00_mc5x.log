@@ -1,0 +1,26 @@
+MC N=5 rep=11                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3101.212 obj= -3103.915 optimal t=     1.1s
+MC N=5 rep=12                single n=   15 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW= -3067.574 obj= -3070.470 optimal t=     1.3s
+MC N=5 rep=13                single n=   15 plan=2-3, 2-6 (2), 3-5 (2), 4-6               inv=  28.962 SW= -7239.895 obj= -7242.791 optimal t=     1.6s
+MC N=5 rep=14                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4716.447 obj= -4719.150 optimal t=     0.9s
+MC N=5 rep=15                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -1169.811 obj= -1172.514 optimal t=     1.1s
+MC N=5 rep=16                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2522.651 obj= -2525.354 optimal t=     0.9s
+MC N=5 rep=17                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3501.282 obj= -3503.985 optimal t=     1.0s
+MC N=5 rep=18                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -7801.228 obj= -7803.931 optimal t=     1.4s
+MC N=5 rep=19                single n=   15 plan=2-6 (3), 3-5, 4-6                        inv=  27.031 SW= -9500.400 obj= -9503.103 optimal t=     1.1s
+MC N=5 rep=20                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2654.437 obj= -2657.140 optimal t=     0.8s
+MC N=5 rep=21                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3348.346 obj= -3351.049 optimal t=     1.0s
+MC N=5 rep=22                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW=   288.065 obj=   285.362 optimal t=     1.1s
+MC N=5 rep=23                single n=   15 plan=2-6 (3), 4-6 (2)                         inv=  28.962 SW=-10651.536 obj=-10654.432 optimal t=     1.0s
+MC N=5 rep=24                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2375.681 obj= -2378.384 optimal t=     0.9s
+MC N=5 rep=25                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -5364.418 obj= -5367.121 optimal t=     1.0s
+MC N=5 rep=26                single n=   15 plan=2-3, 2-6, 3-5 (2), 4-6 (2)               inv=  28.962 SW= -4879.214 obj= -4882.110 optimal t=     2.0s
+MC N=5 rep=27                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -1711.422 obj= -1714.125 optimal t=     0.9s
+MC N=5 rep=28                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2096.439 obj= -2099.142 optimal t=     0.8s
+MC N=5 rep=29                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -8833.666 obj= -8836.369 optimal t=     1.3s
+MC N=5 rep=30                single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW=   289.793 obj=   287.090 optimal t=     0.9s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -4433.012 obj= -4435.715 ENS=    423981 MWh t=6s
+[exact eval] 2-3 (2), 3-5, 4-6 (3)                    SW= -5784.951 obj= -5787.848 ENS=    543431 MWh t=6s
+[exact eval] 2-3, 2-6 (2), 3-5 (2), 4-6               SW= -5905.451 obj= -5908.347 ENS=    561859 MWh t=6s
+[exact eval] 2-6 (3), 3-5, 4-6                        SW= -4992.358 obj= -4995.061 ENS=    479862 MWh t=6s
+[exact eval] 2-6 (3), 4-6 (2)                         SW= -6792.405 obj= -6795.301 ENS=    639301 MWh t=6s
+[exact eval] 2-3, 2-6, 3-5 (2), 4-6 (2)               SW= -6602.509 obj= -6605.405 ENS=    610726 MWh t=6s

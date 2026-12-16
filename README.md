@@ -1,8 +1,8 @@
 # PEM in market-based bilevel transmission expansion planning
 
-Code and data for the paper *Point estimate methods in market-based bilevel transmission expansion planning: admissibility conditions and decision quality* (P. M. De Oliveira-De Jesus, T. Castro Roa, W. D. Velásquez Barón, C. F. Díaz Vargas, M. A. Ríos Mesías), submitted to *Electric Power Systems Research*.
+Code and data for the paper *Does the point estimate method make market-based bilevel transmission expansion planning easier? Admissibility, tail bias and exact selection of plans* (P. M. De Oliveira-De Jesus, T. Castro Roa, W. D. Velásquez Barón, C. F. Díaz Vargas, M. A. Ríos Mesías), submitted to *Electric Power Systems Research*.
 
-The model is the bilevel TEP of Garcés, Conejo, García-Bertrand and Romero (IEEE Trans. Power Syst., 2009), reformulated as an MPEC (strong duality, big-M) and as its single-level equivalent. The generation of two buses in each system is replaced by wind power with the same mean (Garver: buses 3 and 6; RTS-24: buses 7 and 16), and wind uncertainty is represented by Hong's 2m and 2m+1 point estimate schemes or by Monte Carlo scenario sets. Every plan is then evaluated exactly over the discrete wind distribution (2523 market clearings in Garver, 1323 in the RTS-24).
+The model is the bilevel TEP of Garcés, Conejo, García-Bertrand and Romero (IEEE Trans. Power Syst., 2009), reformulated as an MPEC (strong duality, big-M) and as its single-level equivalent. The generation of two buses in each system is replaced by wind power with the same mean (Garver: buses 3 and 6; RTS-24: buses 7 and 16), and wind uncertainty is represented by Hong's 2m and 2m+1 point estimate schemes, Hong's schemes in the normal space, Gauss-Hermite quadrature, scenario reduction or Monte Carlo scenario sets. Every plan is then evaluated exactly over the discrete wind distribution (2523 market clearings in Garver, 1323 in the RTS-24).
 
 ## Contents
 
@@ -11,8 +11,8 @@ The model is the bilevel TEP of Garcés, Conejo, García-Bertrand and Romero (IE
 | `code/` | Bilevel model of Garcés et al. (2009) in Pyomo (`tnep_bilevel.py`): MPEC mode (`mpec`) and single-level mode (`single`); data reader (`bilevel_data.py`); builder of the data workbooks (`build_data.py`). |
 | `data/` | Network, offer and bid data of Garcés et al. (2009) for Garver's system and the IEEE RTS-24; wind duration data of Heydari & Barforoushi (2024). |
 | `data/uncertainty/` | Wind moments, empirical distribution, and PEM concentration points and weights used in the paper. |
-| `pem/` | Uncertainty model and Hong's schemes (`uncertainty.py`), market scenarios (`cases.py`), one case of the paper (`bilevel_row.py`), batch runs (`run_all.py`), data export (`export_data.py`) and tables and figure of the results (`results_tables.py`). |
-| `results/` | Raw results (`.json`, `.csv`, logs) of the main runs (`*_main_*`, folder `main/`) and of the sensitivity analysis (`*_sens_*`, folder `sens/`; `zp` = zero-price wind), plus a few preliminary runs that enter the reference of best plans. |
+| `pem/` | Uncertainty model, Hong's schemes, Gauss-Hermite and scenario reduction (`uncertainty.py`), fast exact evaluation (`fast_eval.py`), local search (`local_search.py`), market scenarios (`cases.py`), one case of the paper (`bilevel_row.py`), batch runs (`run_all.py`), data export (`export_data.py`) and tables and figure of the results (`results_tables.py`). |
+| `results/` | Raw results (`.json`, `.csv`, logs) of the main runs (`*_main_*`, folder `main/`), the sensitivity analysis (`*_sens_*`, `sens/`; `zp` = zero-price wind), the first revision (`*_rev_*`, `rev/`: exact moments, Gauss-Hermite, more Monte Carlo runs, local search, exact optima) and the second revision (`*_rev2_*`, `rev2/`: normal-space Hong, scenario reduction, `voll10` = load shedding at 10x the bid, `lsdet` = local search from the deterministic plan, more Monte Carlo runs), plus a few preliminary runs that enter the reference of best plans. `localsearch_*.json` hold the exact objective and expected energy not served of every plan evaluated. |
 
 ## Requirements
 
@@ -38,6 +38,33 @@ python results_tables.py               # decision-quality table and regret figur
 ```
 
 On Windows, `run_all.bat` and `run_sensitivity.bat` run the same scripts with a double click; on macOS, `run_all.command`. The batch runs can be resumed after an interruption. `python bilevel_row.py -h` lists the options of a single case.
+
+## Revision (v2.0)
+
+Changes after an internal peer review:
+
+- **Exact moments of the decorrelated variables.** The approximation of Morales et al. (2010) / Cepeda & Ríos (2021) for the skewness and kurtosis of x = L⁻¹ξ (v1.x, "C1") is exact only for independent components and gives non-realizable moments for |r| = 0.75 (λ4 − λ3² < 1). `hong(..., moments="exact")` (now the default; `--moments c1` reproduces v1.x) computes them from the reference joint distribution.
+- **Gauss–Hermite quadrature** (`gauss_hermite`, 3×3 and 5×5): tensor rule in the normal space of the copula, mapped through the inverse marginal CDF; admissible by construction and with off-axis points.
+- **Fast exact evaluation** (`fast_eval.py`): one LP per market clearing with HiGHS (SciPy), identical to the Pyomo LP to 1e-6 relative and about 10 times faster; it also reports the expected energy not served (ENS).
+- **Local search** (`local_search.py`): add / remove / move one circuit around the best plans found, scored with the exact evaluation.
+- More Monte Carlo replications (30 for N = 5, 10 in both systems and N = 25 in Garver; 20 for N = 25 in the RTS-24) and exact optima of Garver for r = ±0.5.
+
+```bash
+cd pem
+python run_all.py --revision --list    # 46 steps
+python run_all.py --revision           # about 20-25 h; can be resumed (Windows: run_revision.bat)
+```
+
+Results go to `results/` (`*_rev_*`) and the log to `results/rev/run.log`. The local search reads all the plans in `results/`, including those of v1.x, so keep the folder complete.
+
+## Second revision (v2.1)
+
+- `hong_normal`: Hong's 2m and 2m+1 schemes in the independent standard-normal space of the copula (Nataf-type), admissible by construction.
+- `reduce_joint`: fast forward scenario reduction (Heitsch & Römisch, 2003) of the reference joint distribution to k = 5, 9, 25 points.
+- `--shed-mult`: load-shedding price as a multiple of the bid of the first block (default 100; sensitivity 10).
+- `python run_all.py --revision2` (Windows: `run_revision2.bat`): 63 steps (includes the ablation "deterministic plan + local search"), about 30 h, resumable; the last step (exact RTS-24 optimum, r = -0.5, 12 h limit) can be stopped without losing the rest.
+
+On Windows, the `.bat` files look for an Anaconda or Miniconda Python with Pyomo; if double-clicking fails, run the same command from Anaconda Prompt, e.g. `cd pem` and `python run_all.py --revision2`. A complete repetition of the first revision on the same computer gave identical plans in all 420 runs.
 
 ## Result files
 

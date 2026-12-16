@@ -1,0 +1,25 @@
+MC N=5 rep=11                single n=   15 plan=2-8 (2), 6-10, 10-12, 14-23              inv=  21.236 SW=-14197.505 obj=-14199.628 optimal t=    22.8s
+MC N=5 rep=12                single n=   15 plan=2-8 (2), 6-10, 10-12, 11-13              inv=  22.448 SW=-18878.586 obj=-18880.831 optimal t=    18.4s
+MC N=5 rep=13                single n=   15 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=-13096.086 obj=-13098.385 optimal t=    15.9s
+MC N=5 rep=14                single n=   15 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW= -7732.924 obj= -7735.223 optimal t=    14.0s
+MC N=5 rep=15                single n=   15 plan=2-8 (2), 6-10, 10-12, 14-23              inv=  21.236 SW=-19871.376 obj=-19873.500 optimal t=    11.6s
+MC N=5 rep=16                single n=   15 plan=6-7, 6-10, 7-8, 10-12, 14-23             inv=  21.918 SW=-11326.293 obj=-11328.485 optimal t=    19.6s
+MC N=5 rep=17                single n=   15 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=-10650.433 obj=-10652.732 optimal t=    19.4s
+MC N=5 rep=18                single n=   15 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=-10251.382 obj=-10253.680 optimal t=    20.9s
+MC N=5 rep=19                single n=   15 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=-10911.894 obj=-10914.192 optimal t=    15.9s
+MC N=5 rep=20                single n=   15 plan=2-8 (2), 6-10, 10-12, 14-23              inv=  21.236 SW=-16091.788 obj=-16093.911 optimal t=    26.7s
+MC N=5 rep=21                single n=   15 plan=6-7, 6-10, 7-8, 10-12, 14-23             inv=  21.918 SW= -7225.318 obj= -7227.510 optimal t=    12.2s
+MC N=5 rep=22                single n=   15 plan=2-8 (2), 6-10, 10-12, 14-23              inv=  21.236 SW=-19415.446 obj=-19417.569 optimal t=    15.3s
+MC N=5 rep=23                single n=   15 plan=2-8 (2), 6-10, 10-12, 14-23              inv=  21.236 SW=-11794.876 obj=-11796.999 optimal t=    18.4s
+MC N=5 rep=24                single n=   15 plan=6-7, 6-10, 7-8, 10-12, 14-23             inv=  21.918 SW=-11922.496 obj=-11924.688 optimal t=    21.4s
+MC N=5 rep=25                single n=   15 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW= -5304.678 obj= -5306.977 optimal t=    12.6s
+MC N=5 rep=26                single n=   15 plan=2-8 (2), 6-10, 10-12, 11-13              inv=  22.448 SW=-24812.216 obj=-24814.461 optimal t=    13.6s
+MC N=5 rep=27                single n=   15 plan=2-8 (2), 6-10, 10-12, 14-23              inv=  21.236 SW=-11027.738 obj=-11029.862 optimal t=    14.8s
+MC N=5 rep=28                single n=   15 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW= -7666.655 obj= -7668.954 optimal t=    13.3s
+MC N=5 rep=29                single n=   15 plan=1-5, 6-7, 6-10, 7-8, 10-12, 13-14        inv=  22.956 SW= -9949.046 obj= -9951.341 optimal t=    26.1s
+MC N=5 rep=30                single n=   15 plan=2-8 (2), 6-10, 10-12, 14-23              inv=  21.236 SW=-11234.302 obj=-11236.426 optimal t=    17.2s
+[exact eval] 2-8 (2), 6-10, 10-12, 14-23              SW=-11731.816 obj=-11733.939 ENS=   1272889 MWh t=5s
+[exact eval] 2-8 (2), 6-10, 10-12, 11-13              SW=-12097.968 obj=-12100.213 ENS=   1362518 MWh t=5s
+[exact eval] 6-10, 10-11, 11-13, 14-23                SW=-11942.707 obj=-11945.006 ENS=   1351419 MWh t=5s
+[exact eval] 6-7, 6-10, 7-8, 10-12, 14-23             SW=-11492.005 obj=-11494.196 ENS=   1297782 MWh t=5s
+[exact eval] 1-5, 6-7, 6-10, 7-8, 10-12, 13-14        SW=-12024.367 obj=-12026.663 ENS=   1372127 MWh t=5s

@@ -1,0 +1,7 @@
+Hong-N 2m                    single n=   12 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW= -4217.982 obj= -4220.879 optimal t=     1.4s
+Hong-N 2m+1                  single n=   15 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW= -4061.118 obj= -4064.014 optimal t=     1.8s
+Reduced k=5                  single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW=  -890.936 obj=  -893.639 optimal t=     0.9s
+Reduced k=9                  single n=   27 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2287.832 obj= -2290.535 optimal t=     1.9s
+Reduced k=25                 single n=   75 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3092.797 obj= -3095.500 optimal t=     7.6s
+[exact eval] 2-3 (2), 3-5, 4-6 (3)                    SW= -4770.883 obj= -4773.779 ENS=    449798 MWh t=6s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -3480.549 obj= -3483.252 ENS=    334353 MWh t=6s

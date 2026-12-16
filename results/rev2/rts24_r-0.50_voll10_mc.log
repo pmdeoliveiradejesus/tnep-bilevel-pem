@@ -1,0 +1,15 @@
+MC N=5 rep=1                 single n=   15 plan=1-8, 6-10, 7-8, 10-12, 13-14, 16-17      inv=  22.904 SW=  -724.288 obj=  -726.579 optimal t=    16.3s
+MC N=5 rep=2                 single n=   15 plan=6-7, 6-10, 7-8, 10-12, 14-23             inv=  21.918 SW=  -748.293 obj=  -750.485 optimal t=    15.9s
+MC N=5 rep=3                 single n=   15 plan=6-7, 6-10, 7-8, 10-12, 14-23             inv=  21.918 SW=  -210.080 obj=  -212.272 optimal t=    20.1s
+MC N=5 rep=4                 single n=   15 plan=2-8 (2), 6-10, 10-12, 14-23              inv=  21.236 SW= -1037.105 obj= -1039.229 optimal t=    12.7s
+MC N=5 rep=5                 single n=   15 plan=2-8 (2), 6-10, 10-12, 11-13              inv=  22.448 SW=  -731.915 obj=  -734.160 optimal t=    13.1s
+MC N=5 rep=6                 single n=   15 plan=2-8 (2), 6-10, 10-12, 11-13              inv=  22.448 SW= -1397.838 obj= -1400.083 optimal t=    15.3s
+MC N=5 rep=7                 single n=   15 plan=1-8 (2), 6-10, 10-12, 14-23              inv=  21.516 SW= -1298.172 obj= -1300.323 optimal t=    15.6s
+MC N=5 rep=8                 single n=   15 plan=6-7, 6-10, 7-8, 10-12, 14-23             inv=  21.918 SW=  -193.372 obj=  -195.564 optimal t=    10.6s
+MC N=5 rep=9                 single n=   15 plan=6-7, 6-10, 7-8, 10-12, 14-23             inv=  21.918 SW=    -3.744 obj=    -5.936 optimal t=    14.4s
+MC N=5 rep=10                single n=   15 plan=2-8 (2), 6-10, 10-12, 14-23              inv=  21.236 SW=  -689.752 obj=  -691.876 optimal t=    16.4s
+[exact eval] 1-8, 6-10, 7-8, 10-12, 13-14, 16-17      SW=  -474.554 obj=  -476.844 ENS=   1415903 MWh t=5s
+[exact eval] 6-7, 6-10, 7-8, 10-12, 14-23             SW=  -392.409 obj=  -394.601 ENS=   1298280 MWh t=5s
+[exact eval] 2-8 (2), 6-10, 10-12, 14-23              SW=  -420.396 obj=  -422.520 ENS=   1276933 MWh t=5s
+[exact eval] 2-8 (2), 6-10, 10-12, 11-13              SW=  -453.744 obj=  -455.989 ENS=   1364217 MWh t=5s
+[exact eval] 1-8 (2), 6-10, 10-12, 14-23              SW=  -424.040 obj=  -426.192 ENS=   1279812 MWh t=5s

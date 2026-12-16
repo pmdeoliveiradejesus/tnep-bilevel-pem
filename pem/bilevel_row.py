@@ -29,7 +29,8 @@ import numpy as np
 
 from cases import build_system, deterministic
 import tnep_bilevel as T
-from uncertainty import case, hong, admissibility, samples, exact_joint
+from uncertainty import case, hong, admissibility, samples, exact_joint, gauss_hermite, hong_normal, reduce_joint
+from fast_eval import evaluate
 
 RES = Path(__file__).resolve().parent.parent / "results"
 RES.mkdir(exist_ok=True)
@@ -59,29 +60,41 @@ def main():
     ap.add_argument("--no-eval", action="store_true", help="skip the exact evaluation of the plans")
     ap.add_argument("--suffix", default="", help="suffix of the output files")
     ap.add_argument("--zero-price", action="store_true", help="the blocks converted to wind offer at zero price")
+    ap.add_argument("--moments", default="exact", choices=["exact", "c1"],
+                    help="moments of the decorrelated variables: exact (v2.0) or C1 approximation (v1.x)")
+    ap.add_argument("--gh", type=int, nargs="*", default=[3, 5], help="Gauss-Hermite rules n x n (none: skip)")
+    ap.add_argument("--rep-start", type=int, default=0, help="first Monte Carlo replication (to add replications)")
+    ap.add_argument("--no-hong", action="store_true", help="skip the base case and Hong's sets (keep the other sets)")
+    ap.add_argument("--nataf", action="store_true", help="Hong's 2m and 2m+1 in the independent normal space (v2.1)")
+    ap.add_argument("--reduce", type=int, nargs="*", default=[], help="scenario reduction of the joint to k points")
+    ap.add_argument("--shed-mult", type=float, default=None, help="load-shedding price / bid of the first block")
     a = ap.parse_args()
     T.SOLVER = a.solver
     kw = {} if a.time_limit is None else {"time_limit": a.time_limit}
     c = case(a.case)
-    S = lambda pts: build_system(c, pts, zero_price=a.zero_price, Gamma=a.Gamma)
+    S = lambda pts: build_system(c, pts, zero_price=a.zero_price, Gamma=a.Gamma, shed_mult=a.shed_mult)
     name = f"bilevel_{a.case}_r{a.r:+.2f}{a.suffix}"
     rows, plans = [], {}
+    s0 = S([([1.0, 1.0], 1.0)])
+    meta = dict(moments=a.moments, Gamma=s0.Gamma, M=s0.M, budget_k=s0.budget, shed_mult=s0.shed_mult,
+                time_limit=a.time_limit, solver=a.solver)
 
     def save(label, r, method, markets, extra=None):
         plans[r["plan_text"]] = r["x"]
         rows.append(dict(label=label, method=method, markets=markets, plan=r["plan_text"], inv=r["investment_M"],
                          sw_in=r["sw_mean_M"], obj_in=r["objective"], status=str(r["status"]), t=r["t"],
+                         gap=r.get("gap"),
                          **(extra or {})))
-        json.dump(dict(rows=rows, plans={k: {str(kk): vv for kk, vv in v.items()} for k, v in plans.items()}),
+        json.dump(dict(rows=rows, meta=meta, plans={k: {str(kk): vv for kk, vv in v.items()} for k, v in plans.items()}),
                   open(RES / f"{name}.json", "w"), indent=1, default=str)
 
-    if not a.no_pem:
+    if not a.no_pem and not a.no_hong:
         for mode in ("single", "mpec"):
             save("Base xi=1", run("Base xi=1", S(deterministic()), mode, **kw), f"base-{mode}", 3)
         if a.base_only:
             return
         for scheme in ("2m", "2m+1"):
-            P = hong(c, a.r, scheme)
+            P = hong(c, a.r, scheme, a.moments)
             ad = admissibility(c, P)
             print(f"PEM {scheme}: A1={ad['A1']} A2={ad['A2']} min weight={ad['min_weight']:.4f}", flush=True)
             Pc = [(np.clip(p, 0, c["ximax"]), w) for p, w in P]          # clipped to the support (weights kept)
@@ -96,8 +109,23 @@ def main():
                 Q = [(p, w / z) for p, w in Q]
                 tag = f"PEM {scheme} S3"
                 save(tag, run(tag, S(Q), "single", **kw), tag, 3 * len(Q))
+    if not a.no_pem:
+        for n in a.gh:                                                     # admissible by construction: S1
+            P = gauss_hermite(c, a.r, n)
+            ad = admissibility(c, P)
+            tag = f"GH {n}x{n}" if abs(a.r - 1) > 1e-12 else f"GH {n}"
+            save(tag, run(tag, S(P), "single", **kw), tag, 3 * len(P), ad)
+        if a.nataf:                                                        # admissible by construction: S1
+            for scheme in ("2m", "2m+1"):
+                P = hong_normal(c, a.r, scheme)
+                tag = f"Hong-N {scheme}"
+                save(tag, run(tag, S(P), "single", **kw), tag, 3 * len(P), admissibility(c, P))
+        for k in a.reduce:                                                 # positive weights, in support: S1
+            P = reduce_joint(c, a.r, k)
+            tag = f"Reduced k={k}"
+            save(tag, run(tag, S(P), "single", **kw), tag, 3 * len(P), admissibility(c, P))
     for N in a.N:
-        for k in range(a.rep):
+        for k in range(a.rep_start, a.rep_start + a.rep):
             xi = samples(c, N, a.r, seed=1000 * N + k)
             tag = f"MC N={N} rep={k + 1}"
             save(tag, run(tag, S([(x, 1.0 / N) for x in xi]), "single", **kw),
@@ -109,18 +137,19 @@ def main():
         return
     sJ = S(J)
     ev = {}
-    for plan, x in plans.items():
-        t = time.time()
-        r = T.solve_bilevel(sJ, mode="single", x_fixed=x)
-        ev[plan] = dict(sw=r["sw_mean_M"], obj=r["objective"], inv=r["investment_M"])
-        print(f"[exact eval] {plan:40s} SW={r['sw_mean_M']:10.3f} obj={r['objective']:10.3f} t={time.time()-t:.0f}s",
-              flush=True)
+    for plan, x in plans.items():           # exact evaluation (fast_eval: one LP per market clearing)
+        e = evaluate(sJ, x)
+        ev[plan] = dict(sw=e["sw"], obj=e["obj"], inv=e["inv"], ens_MWh=e["ens_MWh"])
+        print(f"[exact eval] {plan:40s} SW={e['sw']:10.3f} obj={e['obj']:10.3f} ENS={e['ens_MWh']:10.0f} MWh "
+              f"t={e['t']:.0f}s", flush=True)
     for f in rows:
-        f["sw_exact"], f["obj_exact"] = ev[f["plan"]]["sw"], ev[f["plan"]]["obj"]
+        f["sw_exact"], f["obj_exact"], f["ens_MWh"] = ev[f["plan"]]["sw"], ev[f["plan"]]["obj"], ev[f["plan"]]["ens_MWh"]
     best = max(v["obj"] for v in ev.values())
     for f in rows:
         f["regret"] = best - f["obj_exact"]
-    json.dump(dict(rows=rows, evaluation=ev), open(RES / f"{name}.json", "w"), indent=1, default=str)
+    json.dump(dict(rows=rows, evaluation=ev, meta=meta,
+                   plans={k: {str(kk): vv for kk, vv in v.items()} for k, v in plans.items()}),
+              open(RES / f"{name}.json", "w"), indent=1, default=str)
     import pandas as pd
     pd.DataFrame(rows).to_csv(RES / f"{name}.csv", index=False)
 

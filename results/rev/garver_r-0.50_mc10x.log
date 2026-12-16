@@ -1,0 +1,24 @@
+MC N=10 rep=11               single n=   30 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW= -2557.105 obj= -2560.001 optimal t=     3.5s
+MC N=10 rep=12               single n=   30 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW=  -191.795 obj=  -194.691 optimal t=     3.4s
+MC N=10 rep=13               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -4827.567 obj= -4830.270 optimal t=     2.4s
+MC N=10 rep=14               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -1172.788 obj= -1175.491 optimal t=     1.9s
+MC N=10 rep=15               single n=   30 plan=2-6 (3), 4-6 (2)                         inv=  28.962 SW= -5165.588 obj= -5168.484 optimal t=     3.1s
+MC N=10 rep=16               single n=   30 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW= -2619.549 obj= -2622.445 optimal t=     2.9s
+MC N=10 rep=17               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2729.462 obj= -2732.165 optimal t=     2.6s
+MC N=10 rep=18               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3833.501 obj= -3836.204 optimal t=     2.0s
+MC N=10 rep=19               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2811.930 obj= -2814.633 optimal t=     2.1s
+MC N=10 rep=20               single n=   30 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW= -1155.391 obj= -1158.287 optimal t=     2.8s
+MC N=10 rep=21               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2886.882 obj= -2889.586 optimal t=     2.3s
+MC N=10 rep=22               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2010.523 obj= -2013.226 optimal t=     2.4s
+MC N=10 rep=23               single n=   30 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW= -1395.601 obj= -1398.497 optimal t=     3.5s
+MC N=10 rep=24               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3466.270 obj= -3468.973 optimal t=     2.2s
+MC N=10 rep=25               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2981.017 obj= -2983.720 optimal t=     2.4s
+MC N=10 rep=26               single n=   30 plan=2-3 (2), 3-5, 4-6 (3)                    inv=  28.962 SW= -2407.026 obj= -2409.923 optimal t=     3.8s
+MC N=10 rep=27               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3312.253 obj= -3314.956 optimal t=     2.2s
+MC N=10 rep=28               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW=    41.544 obj=    38.841 optimal t=     1.7s
+MC N=10 rep=29               single n=   30 plan=2-6 (3), 3-5, 4-6                        inv=  27.031 SW= -5352.424 obj= -5355.127 optimal t=     2.4s
+MC N=10 rep=30               single n=   30 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -2695.631 obj= -2698.334 optimal t=     2.7s
+[exact eval] 2-3 (2), 3-5, 4-6 (3)                    SW= -5089.008 obj= -5091.904 ENS=    479068 MWh t=6s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -3760.006 obj= -3762.709 ENS=    360620 MWh t=6s
+[exact eval] 2-6 (3), 4-6 (2)                         SW= -6199.023 obj= -6201.919 ENS=    585156 MWh t=6s
+[exact eval] 2-6 (3), 3-5, 4-6                        SW= -4211.605 obj= -4214.308 ENS=    408257 MWh t=6s

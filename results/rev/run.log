@@ -1,0 +1,94 @@
+[2026-12-13 19:46:20] Start: 46 steps; computer described in C:\tnep-bilevel-pem\results\rev\computer.json
+[2026-12-13 19:46:20] (1/46) garver_r-0.75_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r -0.75 --solver gurobi --suffix _rev_pem --N
+[2026-12-13 19:47:12] (1/46) garver_r-0.75_pem: ok in 0h00m52s (total 0h00m52s)
+[2026-12-13 19:47:12] (2/46) garver_r-0.50_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r -0.5 --solver gurobi --suffix _rev_pem --N
+[2026-12-13 19:47:46] (2/46) garver_r-0.50_pem: ok in 0h00m34s (total 0h01m26s)
+[2026-12-13 19:47:46] (3/46) garver_r+0.00_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 0.0 --solver gurobi --suffix _rev_pem --N
+[2026-12-13 19:48:26] (3/46) garver_r+0.00_pem: ok in 0h00m39s (total 0h02m06s)
+[2026-12-13 19:48:26] (4/46) garver_r+0.50_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 0.5 --solver gurobi --suffix _rev_pem --N
+[2026-12-13 19:48:59] (4/46) garver_r+0.50_pem: ok in 0h00m33s (total 0h02m39s)
+[2026-12-13 19:48:59] (5/46) garver_r+0.75_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 0.75 --solver gurobi --suffix _rev_pem --N
+[2026-12-13 19:49:39] (5/46) garver_r+0.75_pem: ok in 0h00m39s (total 0h03m19s)
+[2026-12-13 19:49:39] (6/46) garver_r+1.00_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 1.0 --solver gurobi --suffix _rev_pem --N
+[2026-12-13 19:49:47] (6/46) garver_r+1.00_pem: ok in 0h00m07s (total 0h03m26s)
+[2026-12-13 19:49:47] (7/46) garver_r-0.50_zp_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r -0.5 --solver gurobi --suffix _rev_zp_pem --N --zero-price
+[2026-12-13 19:50:15] (7/46) garver_r-0.50_zp_pem: ok in 0h00m28s (total 0h03m54s)
+[2026-12-13 19:50:15] (8/46) garver_r-0.50_mc5x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r -0.5 --solver gurobi --suffix _rev_mc5x --N 5 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 19:51:24] (8/46) garver_r-0.50_mc5x: ok in 0h01m08s (total 0h05m03s)
+[2026-12-13 19:51:24] (9/46) garver_r+0.00_mc5x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 0.0 --solver gurobi --suffix _rev_mc5x --N 5 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 19:52:25] (9/46) garver_r+0.00_mc5x: ok in 0h01m01s (total 0h06m04s)
+[2026-12-13 19:52:25] (10/46) garver_r+0.50_mc5x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 0.5 --solver gurobi --suffix _rev_mc5x --N 5 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 19:53:34] (10/46) garver_r+0.50_mc5x: ok in 0h01m08s (total 0h07m13s)
+[2026-12-13 19:53:34] (11/46) garver_r-0.50_mc10x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r -0.5 --solver gurobi --suffix _rev_mc10x --N 10 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 19:55:20] (11/46) garver_r-0.50_mc10x: ok in 0h01m46s (total 0h09m00s)
+[2026-12-13 19:55:20] (12/46) garver_r+0.00_mc10x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 0.0 --solver gurobi --suffix _rev_mc10x --N 10 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 19:56:31] (12/46) garver_r+0.00_mc10x: ok in 0h01m10s (total 0h10m11s)
+[2026-12-13 19:56:31] (13/46) garver_r+0.50_mc10x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 0.5 --solver gurobi --suffix _rev_mc10x --N 10 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 19:58:05] (13/46) garver_r+0.50_mc10x: ok in 0h01m33s (total 0h11m45s)
+[2026-12-13 19:58:05] (14/46) garver_r-0.50_mc25x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r -0.5 --solver gurobi --suffix _rev_mc25x --N 25 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 20:02:03] (14/46) garver_r-0.50_mc25x: ok in 0h03m58s (total 0h15m43s)
+[2026-12-13 20:02:03] (15/46) garver_r+0.00_mc25x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 0.0 --solver gurobi --suffix _rev_mc25x --N 25 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 20:05:16] (15/46) garver_r+0.00_mc25x: ok in 0h03m12s (total 0h18m56s)
+[2026-12-13 20:05:16] (16/46) garver_r+0.50_mc25x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 0.5 --solver gurobi --suffix _rev_mc25x --N 25 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 20:08:31] (16/46) garver_r+0.50_mc25x: ok in 0h03m14s (total 0h22m11s)
+[2026-12-13 20:08:31] (17/46) rts24_r-0.75_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r -0.75 --solver gurobi --suffix _rev_pem --N --time-limit 10800
+[2026-12-13 20:17:31] (17/46) rts24_r-0.75_pem: ok in 0h09m00s (total 0h31m11s)
+[2026-12-13 20:17:31] (18/46) rts24_r-0.50_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r -0.5 --solver gurobi --suffix _rev_pem --N --time-limit 10800
+[2026-12-13 20:31:39] (18/46) rts24_r-0.50_pem: ok in 0h14m07s (total 0h45m19s)
+[2026-12-13 20:31:39] (19/46) rts24_r+0.00_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r 0.0 --solver gurobi --suffix _rev_pem --N --time-limit 10800
+[2026-12-13 21:27:14] (19/46) rts24_r+0.00_pem: ok in 0h55m35s (total 1h40m54s)
+[2026-12-13 21:27:14] (20/46) rts24_r+0.50_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r 0.5 --solver gurobi --suffix _rev_pem --N --time-limit 10800
+[2026-12-13 21:35:40] (20/46) rts24_r+0.50_pem: ok in 0h08m26s (total 1h49m20s)
+[2026-12-13 21:35:40] (21/46) rts24_r+0.75_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r 0.75 --solver gurobi --suffix _rev_pem --N --time-limit 10800
+[2026-12-13 21:40:36] (21/46) rts24_r+0.75_pem: ok in 0h04m55s (total 1h54m15s)
+[2026-12-13 21:40:36] (22/46) rts24_r-0.50_zp_pem: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r -0.5 --solver gurobi --suffix _rev_zp_pem --N --zero-price --time-limit 10800
+[2026-12-13 21:59:00] (22/46) rts24_r-0.50_zp_pem: ok in 0h18m24s (total 2h12m40s)
+[2026-12-13 21:59:00] (23/46) rts24_r-0.50_mc5x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r -0.5 --solver gurobi --suffix _rev_mc5x --N 5 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 22:05:45] (23/46) rts24_r-0.50_mc5x: ok in 0h06m44s (total 2h19m24s)
+[2026-12-13 22:05:45] (24/46) rts24_r+0.00_mc5x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r 0.0 --solver gurobi --suffix _rev_mc5x --N 5 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 22:11:44] (24/46) rts24_r+0.00_mc5x: ok in 0h05m59s (total 2h25m24s)
+[2026-12-13 22:11:44] (25/46) rts24_r+0.50_mc5x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r 0.5 --solver gurobi --suffix _rev_mc5x --N 5 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 22:18:07] (25/46) rts24_r+0.50_mc5x: ok in 0h06m22s (total 2h31m47s)
+[2026-12-13 22:18:07] (26/46) rts24_r-0.50_mc10x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r -0.5 --solver gurobi --suffix _rev_mc10x --N 10 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 22:36:37] (26/46) rts24_r-0.50_mc10x: ok in 0h18m30s (total 2h50m17s)
+[2026-12-13 22:36:37] (27/46) rts24_r+0.00_mc10x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r 0.0 --solver gurobi --suffix _rev_mc10x --N 10 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 22:54:01] (27/46) rts24_r+0.00_mc10x: ok in 0h17m23s (total 3h07m41s)
+[2026-12-13 22:54:01] (28/46) rts24_r+0.50_mc10x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r 0.5 --solver gurobi --suffix _rev_mc10x --N 10 --rep 20 --rep-start 10 --no-pem
+[2026-12-13 23:12:06] (28/46) rts24_r+0.50_mc10x: ok in 0h18m04s (total 3h25m45s)
+[2026-12-13 23:12:06] (29/46) rts24_r-0.50_mc25x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r -0.5 --solver gurobi --suffix _rev_mc25x --N 25 --rep 10 --rep-start 10 --no-pem
+[2026-12-14 00:03:57] (29/46) rts24_r-0.50_mc25x: ok in 0h51m51s (total 4h17m36s)
+[2026-12-14 00:03:57] (30/46) rts24_r+0.00_mc25x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r 0.0 --solver gurobi --suffix _rev_mc25x --N 25 --rep 10 --rep-start 10 --no-pem
+[2026-12-14 00:56:52] (30/46) rts24_r+0.00_mc25x: ok in 0h52m55s (total 5h10m32s)
+[2026-12-14 00:56:52] (31/46) rts24_r+0.50_mc25x: C:\tnep-bilevel-pem\pem\bilevel_row.py --case rts24 --r 0.5 --solver gurobi --suffix _rev_mc25x --N 25 --rep 10 --rep-start 10 --no-pem
+[2026-12-14 01:44:26] (31/46) rts24_r+0.50_mc25x: ok in 0h47m33s (total 5h58m05s)
+[2026-12-14 01:44:26] (32/46) garver_r-0.75_ls: C:\tnep-bilevel-pem\pem\local_search.py --case garver --r -0.75 --suffix _rev_ls
+[2026-12-14 01:49:02] (32/46) garver_r-0.75_ls: ok in 0h04m36s (total 6h02m42s)
+[2026-12-14 01:49:02] (33/46) garver_r-0.50_ls: C:\tnep-bilevel-pem\pem\local_search.py --case garver --r -0.5 --suffix _rev_ls
+[2026-12-14 01:54:43] (33/46) garver_r-0.50_ls: ok in 0h05m40s (total 6h08m23s)
+[2026-12-14 01:54:43] (34/46) garver_r+0.00_ls: C:\tnep-bilevel-pem\pem\local_search.py --case garver --r 0.0 --suffix _rev_ls
+[2026-12-14 02:00:29] (34/46) garver_r+0.00_ls: ok in 0h05m45s (total 6h14m08s)
+[2026-12-14 02:00:29] (35/46) garver_r+0.50_ls: C:\tnep-bilevel-pem\pem\local_search.py --case garver --r 0.5 --suffix _rev_ls
+[2026-12-14 02:05:08] (35/46) garver_r+0.50_ls: ok in 0h04m39s (total 6h18m47s)
+[2026-12-14 02:05:08] (36/46) garver_r+0.75_ls: C:\tnep-bilevel-pem\pem\local_search.py --case garver --r 0.75 --suffix _rev_ls
+[2026-12-14 02:09:47] (36/46) garver_r+0.75_ls: ok in 0h04m39s (total 6h23m27s)
+[2026-12-14 02:09:47] (37/46) garver_r+1.00_ls: C:\tnep-bilevel-pem\pem\local_search.py --case garver --r 1.0 --suffix _rev_ls
+[2026-12-14 02:10:03] (37/46) garver_r+1.00_ls: ok in 0h00m15s (total 6h23m42s)
+[2026-12-14 02:10:03] (38/46) garver_r-0.50_zp_ls: C:\tnep-bilevel-pem\pem\local_search.py --case garver --r -0.5 --suffix _rev_zp_ls --zero-price
+[2026-12-14 02:14:43] (38/46) garver_r-0.50_zp_ls: ok in 0h04m40s (total 6h28m23s)
+[2026-12-14 02:14:43] (39/46) rts24_r-0.75_ls: C:\tnep-bilevel-pem\pem\local_search.py --case rts24 --r -0.75 --suffix _rev_ls
+[2026-12-14 02:49:17] (39/46) rts24_r-0.75_ls: ok in 0h34m33s (total 7h02m57s)
+[2026-12-14 02:49:17] (40/46) rts24_r-0.50_ls: C:\tnep-bilevel-pem\pem\local_search.py --case rts24 --r -0.5 --suffix _rev_ls
+[2026-12-14 03:14:38] (40/46) rts24_r-0.50_ls: ok in 0h25m20s (total 7h28m18s)
+[2026-12-14 03:14:38] (41/46) rts24_r+0.00_ls: C:\tnep-bilevel-pem\pem\local_search.py --case rts24 --r 0.0 --suffix _rev_ls
+[2026-12-14 03:38:00] (41/46) rts24_r+0.00_ls: ok in 0h23m22s (total 7h51m40s)
+[2026-12-14 03:38:00] (42/46) rts24_r+0.50_ls: C:\tnep-bilevel-pem\pem\local_search.py --case rts24 --r 0.5 --suffix _rev_ls
+[2026-12-14 04:00:23] (42/46) rts24_r+0.50_ls: ok in 0h22m22s (total 8h14m03s)
+[2026-12-14 04:00:23] (43/46) rts24_r+0.75_ls: C:\tnep-bilevel-pem\pem\local_search.py --case rts24 --r 0.75 --suffix _rev_ls
+[2026-12-14 04:22:31] (43/46) rts24_r+0.75_ls: ok in 0h22m07s (total 8h36m10s)
+[2026-12-14 04:22:31] (44/46) rts24_r-0.50_zp_ls: C:\tnep-bilevel-pem\pem\local_search.py --case rts24 --r -0.5 --suffix _rev_zp_ls --zero-price
+[2026-12-14 04:48:21] (44/46) rts24_r-0.50_zp_ls: ok in 0h25m49s (total 9h02m00s)
+[2026-12-14 04:48:21] (45/46) garver_r-0.50_exact: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r -0.5 --solver gurobi --suffix _rev_exact --N --no-pem --exact
+[2026-12-14 07:15:30] (45/46) garver_r-0.50_exact: ok in 2h27m09s (total 11h29m10s)
+[2026-12-14 07:15:30] (46/46) garver_r+0.50_exact: C:\tnep-bilevel-pem\pem\bilevel_row.py --case garver --r 0.5 --solver gurobi --suffix _rev_exact --N --no-pem --exact
+[2026-12-14 08:39:31] (46/46) garver_r+0.50_exact: ok in 1h24m01s (total 12h53m11s)
+[2026-12-14 08:39:31] Finished. All steps OK.

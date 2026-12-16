@@ -1,0 +1,8 @@
+Base xi=1                    single n=    3 plan=2-3, 3-5, 4-6 (3)                        inv=  25.100 SW=   292.714 obj=   290.204 optimal t=     0.2s
+Base xi=1                    mpec   n=    3 plan=2-3, 3-5, 4-6 (3)                        inv=  25.100 SW=   292.714 obj=   290.204 optimal t=     0.5s
+PEM 2m: A1=True A2=True min weight=0.4052
+PEM 2m S1                    single n=    6 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3204.064 obj= -3206.767 optimal t=     0.4s
+PEM 2m+1: A1=True A2=True min weight=0.2246
+PEM 2m+1 S1                  single n=    9 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -7295.174 obj= -7297.877 optimal t=     0.6s
+[exact eval] 2-3, 3-5, 4-6 (3)                        SW= -6812.956 obj= -6815.466 t=1s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -6175.695 obj= -6178.398 t=1s
