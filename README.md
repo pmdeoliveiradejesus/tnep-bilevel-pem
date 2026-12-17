@@ -1,6 +1,6 @@
 # PEM in market-based bilevel transmission expansion planning
 
-Code and data for the paper *Does the point estimate method make market-based bilevel transmission expansion planning easier? Admissibility, tail bias and exact selection of plans* (P. M. De Oliveira-De Jesus, T. Castro Roa, W. D. Velásquez Barón, C. F. Díaz Vargas, M. A. Ríos Mesías), submitted to *Electric Power Systems Research*.
+Code and data for the paper *Point estimate methods for market-based bilevel transmission expansion planning under wind uncertainty: admissibility, placement bias and exact plan selection* (P. M. De Oliveira-De Jesus, T. Castro Roa, W. D. Velásquez Barón, C. F. Díaz Vargas, M. A. Ríos Mesías), submitted to *Electric Power Systems Research*.
 
 The model is the bilevel TEP of Garcés, Conejo, García-Bertrand and Romero (IEEE Trans. Power Syst., 2009), reformulated as an MPEC (strong duality, big-M) and as its single-level equivalent. The generation of two buses in each system is replaced by wind power with the same mean (Garver: buses 3 and 6; RTS-24: buses 7 and 16), and wind uncertainty is represented by Hong's 2m and 2m+1 point estimate schemes, Hong's schemes in the normal space, Gauss-Hermite quadrature, scenario reduction or Monte Carlo scenario sets. Every plan is then evaluated exactly over the discrete wind distribution (2523 market clearings in Garver, 1323 in the RTS-24).
 
@@ -65,6 +65,10 @@ Results go to `results/` (`*_rev_*`) and the log to `results/rev/run.log`. The l
 - `python run_all.py --revision2` (Windows: `run_revision2.bat`): 63 steps (includes the ablation "deterministic plan + local search"), about 30 h, resumable; the last step (exact RTS-24 optimum, r = -0.5, 12 h limit) can be stopped without losing the rest.
 
 On Windows, the `.bat` files look for an Anaconda or Miniconda Python with Pyomo; if double-clicking fails, run the same command from Anaconda Prompt, e.g. `cd pem` and `python run_all.py --revision2`. A complete repetition of the first revision on the same computer gave identical plans in all 420 runs.
+
+## Third revision (v2.2)
+
+`python run_all.py --revision3` (Windows: `run_revision3.bat` or Anaconda Prompt): 30 steps, about 15 h (all 30 completed). `--swap` reverses the Cholesky ordering of Hong's sets; lower shedding price in the remaining 7 cases; exact optima of Garver for r = -0.75, +0.75 and zero prices; 6-h run of the exact RTS-24 problem (r = -0.5; incumbent = reference plan, gap about 25%). Results: `results/*_rev3_*`.
 
 ## Result files
 

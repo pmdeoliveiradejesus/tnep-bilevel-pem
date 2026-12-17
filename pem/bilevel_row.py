@@ -68,6 +68,7 @@ def main():
     ap.add_argument("--nataf", action="store_true", help="Hong's 2m and 2m+1 in the independent normal space (v2.1)")
     ap.add_argument("--reduce", type=int, nargs="*", default=[], help="scenario reduction of the joint to k points")
     ap.add_argument("--shed-mult", type=float, default=None, help="load-shedding price / bid of the first block")
+    ap.add_argument("--swap", action="store_true", help="Cholesky ordering reversed (bus of plant 2 first) for Hong's sets")
     a = ap.parse_args()
     T.SOLVER = a.solver
     kw = {} if a.time_limit is None else {"time_limit": a.time_limit}
@@ -95,6 +96,8 @@ def main():
             return
         for scheme in ("2m", "2m+1"):
             P = hong(c, a.r, scheme, a.moments)
+            if a.swap:                       # identical marginals: reversed ordering = swapped coordinates
+                P = [(np.asarray(p)[::-1].copy(), w) for p, w in P]
             ad = admissibility(c, P)
             print(f"PEM {scheme}: A1={ad['A1']} A2={ad['A2']} min weight={ad['min_weight']:.4f}", flush=True)
             Pc = [(np.clip(p, 0, c["ximax"]), w) for p, w in P]          # clipped to the support (weights kept)
@@ -118,6 +121,8 @@ def main():
         if a.nataf:                                                        # admissible by construction: S1
             for scheme in ("2m", "2m+1"):
                 P = hong_normal(c, a.r, scheme)
+                if a.swap:
+                    P = [(np.asarray(p)[::-1].copy(), w) for p, w in P]
                 tag = f"Hong-N {scheme}"
                 save(tag, run(tag, S(P), "single", **kw), tag, 3 * len(P), admissibility(c, P))
         for k in a.reduce:                                                 # positive weights, in support: S1

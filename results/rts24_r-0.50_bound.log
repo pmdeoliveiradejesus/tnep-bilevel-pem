@@ -1,0 +1,8 @@
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+    [warning] gurobi reached the time limit: gap 24.86%
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+    [warning] gurobi reached the time limit: gap nan%
+Exact                        single n= 1323 plan=6-7, 6-10, 7-8, 10-12, 14-23             inv=  21.918 SW=-11492.008 obj=-11494.200 maxTimeLimit t= 21705.1s
+[exact eval] 6-7, 6-10, 7-8, 10-12, 14-23             SW=-11492.005 obj=-11494.196 ENS=   1297782 MWh t=5s

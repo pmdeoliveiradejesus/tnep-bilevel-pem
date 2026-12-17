@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper and this archive."
-title: "Code and data for: Does the point estimate method make market-based bilevel transmission expansion planning easier? Admissibility, tail bias and exact selection of plans"
-version: 2.1.0
-date-released: "2026-12-16"
+title: "Code and data for: Point estimate methods for market-based bilevel transmission expansion planning under wind uncertainty: admissibility, placement bias and exact plan selection"
+version: 2.2.0
+date-released: 2026-12-17
 license: MIT
 authors:
   - family-names: "De Oliveira-De Jesus"

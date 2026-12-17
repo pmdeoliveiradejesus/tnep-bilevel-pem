@@ -154,6 +154,31 @@ def revision2_steps(tag):
     return P
 
 
+def revision3_steps(tag):
+    """Third revision (v2.2): Cholesky ordering reversed for Hong's sets (13 cases), lower shedding price in the
+    remaining 7 cases, exact optima of Garver for r = -0.75, +0.75 and zero prices, and a 3-h bound for the RTS-24."""
+    P = []
+    def add(case, r, name, extra, script="bilevel_row.py"):
+        args = ["--case", case, "--r", str(r)] + (["--solver", SOLVER] if script == "bilevel_row.py" else []) + \
+               (["--suffix", f"_{tag}_{name}"] if script == "bilevel_row.py" else []) + extra
+        P.append({"id": f"{case}_r{r:+.2f}_{name}", "case": case, "r": r, "script": script, "args": args})
+    for case, rs in (("garver", (-0.75, -0.5, 0.0, 0.5, 0.75)), ("rts24", (-0.75, -0.5, 0.0, 0.5, 0.75))):
+        for r in rs:
+            add(case, r, "swap", ["--N", "--gh", "--nataf", "--swap", "--time-limit", "3600"])
+        add(case, -0.5, "zp_swap", ["--N", "--gh", "--nataf", "--swap", "--time-limit", "3600", "--zero-price"])
+    V = ["--shed-mult", "10"]
+    for case, rs, zp in (("garver", (-0.75, 0.75, 1.0), False), ("rts24", (-0.75, 0.75), False), ("garver", (-0.5,), True), ("rts24", (-0.5,), True)):
+        for r in rs:
+            z = ["--zero-price"] if zp else []
+            n = "zp_" if zp else ""
+            add(case, r, f"{n}voll10_pem", ["--N", "--gh", "3", "--nataf", "--reduce", "9"] + V + z + ["--time-limit", "3600"])
+            add(case, r, f"{n}voll10_ls", V + z + ["--vtag", "_voll10", "--suffix", f"_{tag}_ls"], script="local_search.py")
+    for r, z in ((-0.75, []), (0.75, []), (-0.5, ["--zero-price"])):
+        add("garver", r, ("zp_" if z else "") + "exact", ["--N", "--no-pem", "--exact", "--time-limit", "21600"] + z)
+    add("rts24", -0.5, "bound", ["--N", "--no-pem", "--exact", "--time-limit", "10800"])
+    return P
+
+
 def computer():
     info = {"date": datetime.now().isoformat(timespec="seconds"), "computer": platform.node(),
             "system": platform.platform(), "python": sys.version.split()[0],
@@ -192,6 +217,7 @@ def hms(s):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sensitivity", action="store_true", help="run the sensitivity analysis instead of the main cases")
+    ap.add_argument("--revision3", action="store_true", help="third revision (v2.2): Cholesky ordering, VOLL, exact Garver, RTS bound")
     ap.add_argument("--revision2", action="store_true", help="second revision (v2.1): normal-space Hong, scenario "
                     "reduction, lower VOLL, more MC runs, exact RTS-24 attempt")
     ap.add_argument("--revision", action="store_true", help="run the revision (v2.0): exact moments, Gauss-Hermite, "
@@ -201,7 +227,7 @@ def main():
     ap.add_argument("--only", choices=["garver", "rts24"])
     a = ap.parse_args()
 
-    tag = os.environ.get("PEM_TAG", "rev2" if a.revision2 else "rev" if a.revision else "sens" if a.sensitivity else "main")   # appended to all file names
+    tag = os.environ.get("PEM_TAG", "rev3" if a.revision3 else "rev2" if a.revision2 else "rev" if a.revision else "sens" if a.sensitivity else "main")   # appended to all file names
     folder = RES / tag
     status_file, log_file = folder / "status.json", folder / "run.log"
 
@@ -220,7 +246,7 @@ def main():
         sys.exit(1)
     folder.mkdir(parents=True, exist_ok=True)
     status = json.loads(status_file.read_text(encoding="utf-8")) if status_file.exists() else {}
-    steps = (revision2_steps(tag) if a.revision2 else revision_steps(tag) if a.revision else sensitivity_steps(tag) if a.sensitivity
+    steps = (revision3_steps(tag) if a.revision3 else revision2_steps(tag) if a.revision2 else revision_steps(tag) if a.revision else sensitivity_steps(tag) if a.sensitivity
              else main_steps(tag, a.with_exact))
     P = [p for p in steps if a.only in (None, p["case"])]
 

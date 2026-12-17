@@ -1,0 +1,10 @@
+Base xi=1                    single n=    3 plan=2-3, 3-5, 4-6 (3)                        inv=  25.100 SW=   292.714 obj=   290.204 optimal t=     0.2s
+Base xi=1                    mpec   n=    3 plan=2-3, 3-5, 4-6 (3)                        inv=  25.100 SW=   292.714 obj=   290.204 optimal t=     0.5s
+PEM 2m: A1=True A2=True min weight=0.2162
+PEM 2m S1                    single n=   12 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -6344.116 obj= -6346.819 optimal t=     0.8s
+PEM 2m+1: A1=True A2=True min weight=0.1503
+PEM 2m+1 S1                  single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -6560.274 obj= -6562.978 optimal t=     1.1s
+Hong-N 2m                    single n=   12 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -7887.858 obj= -7890.561 optimal t=     0.8s
+Hong-N 2m+1                  single n=   15 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -6657.964 obj= -6660.667 optimal t=     0.9s
+[exact eval] 2-3, 3-5, 4-6 (3)                        SW= -6706.692 obj= -6709.202 ENS=    629194 MWh t=6s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -5627.238 obj= -5629.941 ENS=    536103 MWh t=6s

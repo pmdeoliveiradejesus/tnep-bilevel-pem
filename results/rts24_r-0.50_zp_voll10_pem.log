@@ -1,0 +1,16 @@
+Base xi=1                    single n=    3 plan=5-10, 6-10, 7-8 (2), 10-12, 14-23        inv=  22.811 SW=  1802.264 obj=  1799.983 optimal t=     1.6s
+Base xi=1                    mpec   n=    3 plan=5-10, 6-10, 7-8 (2), 10-12, 14-23        inv=  22.811 SW=  1802.264 obj=  1799.983 optimal t=     7.8s
+PEM 2m: A1=True A2=False min weight=0.1781
+PEM 2m clip S1               single n=   12 plan=1-8, 6-10, 7-8 (2), 10-12, 14-23         inv=  22.670 SW=   452.533 obj=   450.266 optimal t=     8.2s
+PEM 2m+1: A1=False A2=False min weight=-0.0457
+PEM 2m+1 clip S2             mpec   n=   15 plan=1-8, 6-10, 7-8 (2), 10-12, 14-23         inv=  22.670 SW=   316.126 obj=   313.858 optimal t=  1227.5s
+PEM 2m+1 clip S1             single n=   15 plan=1-8, 6-10, 7-8 (2), 10-12, 14-23         inv=  22.670 SW=  3422.209 obj=  3419.942 optimal t=    10.3s
+PEM 2m+1 S3                  single n=   15 plan=1-8, 6-10, 7-8 (2), 10-12, 14-23         inv=  22.670 SW=   381.037 obj=   378.770 optimal t=    10.5s
+GH 3x3                       single n=   27 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=   827.010 obj=   824.712 optimal t=    65.4s
+Hong-N 2m                    single n=   12 plan=6-7, 6-10, 7-8, 10-12, 14-23             inv=  21.918 SW=   602.484 obj=   600.292 optimal t=     8.2s
+Hong-N 2m+1                  single n=   15 plan=6-10, 10-11, 11-13, 14-23                inv=  22.988 SW=   848.643 obj=   846.344 optimal t=    28.2s
+Reduced k=9                  single n=   27 plan=6-7, 6-10, 7-8, 10-12, 14-23             inv=  21.918 SW=   306.867 obj=   304.675 optimal t=    59.2s
+[exact eval] 5-10, 6-10, 7-8 (2), 10-12, 14-23        SW=   188.860 obj=   186.579 ENS=   1518573 MWh t=5s
+[exact eval] 1-8, 6-10, 7-8 (2), 10-12, 14-23         SW=   310.677 obj=   308.410 ENS=   1371480 MWh t=5s
+[exact eval] 6-10, 10-11, 11-13, 14-23                SW=   202.998 obj=   200.699 ENS=   1351656 MWh t=5s
+[exact eval] 6-7, 6-10, 7-8, 10-12, 14-23             SW=   315.566 obj=   313.374 ENS=   1299198 MWh t=5s

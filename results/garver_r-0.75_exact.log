@@ -1,0 +1,3 @@
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Exact                        single n= 2523 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3480.553 obj= -3483.256 optimal t= 10587.0s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -3480.549 obj= -3483.252 ENS=    334353 MWh t=6s

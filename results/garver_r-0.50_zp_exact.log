@@ -1,0 +1,2 @@
+Exact                        single n= 2523 plan=2-6 (2), 3-5, 4-6 (2)                    inv=  27.031 SW= -3406.549 obj= -3409.252 optimal t=  4670.6s
+[exact eval] 2-6 (2), 3-5, 4-6 (2)                    SW= -3406.545 obj= -3409.248 ENS=    360620 MWh t=6s

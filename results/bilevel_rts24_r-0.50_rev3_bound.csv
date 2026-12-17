@@ -1,0 +1,2 @@
+label,method,markets,plan,inv,sw_in,obj_in,status,t,gap,sw_exact,obj_exact,ens_MWh,regret
+Exact,exact,1323,"6-7, 6-10, 7-8, 10-12, 14-23",21.91816,-11492.008233439155,-11494.200049439156,maxTimeLimit,21705.06541442871,,-11492.004604598926,-11494.196420598926,1297782.486810642,0.0
